@@ -56,13 +56,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .pill.solid:hover { background: var(--teal-d); }
 
 /* ------------------------------------------------------------------ hero
-   A light field with two soft glows; the animals are drawn on #hero-swarm by js/hero-life.js. The text block is
+   The painted scene (media/brand/hero.jpg, drifting slowly) under a light wash; the animals are drawn on #hero-swarm
+   by js/hero-life.js. The text block is
    short on purpose: wordmark, the paper's subject, one sentence, two actions and a row of quiet links. */
 .hero { position: relative; overflow: hidden; min-height: 620px; display: grid; place-items: center; padding-block: 64px 156px; isolation: isolate;
   background: radial-gradient(ellipse 42% 52% at 9% 40%, rgba(242, 196, 90, 0.17), rgba(242, 196, 90, 0) 70%),
     radial-gradient(ellipse 44% 54% at 93% 72%, rgba(23, 118, 107, 0.09), rgba(23, 118, 107, 0) 70%),
     radial-gradient(ellipse 60% 40% at 72% 6%, rgba(122, 170, 196, 0.16), rgba(122, 170, 196, 0) 70%),
     linear-gradient(180deg, #edf5f3 0%, #f3f8f5 60%, var(--bg) 100%); }
+.hero-art { position: absolute; inset: -3%; z-index: -3; background: url("../media/brand/hero.jpg") center 42% / cover no-repeat; animation: drift 38s ease-in-out infinite alternate; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2;
+  background: radial-gradient(ellipse 60% 70% at 50% 46%, rgba(246, 249, 246, 0.95) 0%, rgba(246, 249, 246, 0.86) 45%, rgba(246, 249, 246, 0.35) 78%, rgba(246, 249, 246, 0.18) 100%); }
 .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 140px; z-index: -2; background: linear-gradient(180deg, rgba(246, 249, 246, 0) 0%, var(--bg) 90%); }
 #hero-swarm { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .hero-inner { max-width: 1000px; text-align: center; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
@@ -194,10 +198,11 @@ footer { padding-block: 34px; background: #fff; border-top: 1px solid var(--line
 /* ------------------------------------------------------------------ motion */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
 .js .reveal.in { opacity: 1; transform: none; }
+@keyframes drift { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.06) translate3d(-1.2%, -0.8%, 0); } }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(231, 162, 27, 0.55); } 70% { box-shadow: 0 0 0 9px rgba(231, 162, 27, 0); } 100% { box-shadow: 0 0 0 0 rgba(231, 162, 27, 0); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .eyebrow .dot { animation: none; }
+  .hero-art, .eyebrow .dot { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .zoom:hover, .btn:hover, .chip:hover, .pill:hover, .ctl:hover, .btn:hover svg { transform: none; }
   * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
@@ -220,6 +225,8 @@ footer { padding-block: 34px; background: #fff; border-top: 1px solid var(--line
   .band { padding-block: 60px; }
   .split { gap: 26px; } .finding { gap: 22px; }
   .hero { min-height: 0; padding-block: 72px 196px; }
+  .hero-art { background-image: url("../media/brand/hero_tall.jpg"); background-position: center; }
+  .hero::before { background: radial-gradient(ellipse 96% 80% at 50% 46%, rgba(246, 249, 246, 0.95) 0%, rgba(246, 249, 246, 0.88) 60%, rgba(246, 249, 246, 0.4) 100%); }
   .facts-row { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 14px; }
   .facts-row > div { grid-column: span 2; }
   .facts-row > div:nth-child(n+4) { grid-column: span 3; }

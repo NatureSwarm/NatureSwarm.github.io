@@ -5,6 +5,8 @@
      waggle dance, its straight run pointing at the richest flower;
    - ants on the right: two paths lead from the nest to a leaf; every ant that walks a path marks it, the marks fade,
      and each ant picks a path by its marks, so the colony settles on the shorter path (the double-bridge experiment).
+   On wide screens the hero shows the painted scene (media/brand/hero.jpg, drifting slowly): the bees then fly between
+   its honeycomb and its flowers, and the ants walk along its branch, found from where the picture is at each moment.
    Every animal keeps clear of the text: the layer measures the text of .hero-inner and steers around it, and fades
    anything that drifts close. When a margin is too narrow (phones), bees and ants move to the band under the links.
    The layer pauses when the hero is off screen or the tab is hidden; with reduced motion it draws one still frame.
@@ -14,6 +16,7 @@
   const cv = document.getElementById('hero-swarm');
   if (!cv || !cv.getContext) return;
   const hero = cv.parentElement, inner = hero.querySelector('.hero-inner'), glance = document.querySelector('.glance');
+  const art = hero.querySelector('.hero-art');
   const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
   const ctx = cv.getContext('2d');
@@ -58,6 +61,32 @@
     return best;
   }
   const fade = (x, y) => { const s = inside(x, y, 24); return s ? Math.max(0, 1 - s.depth * 1.6) : 1; };
+
+  // ------------------------------------------------------------ the painted scene: where its comb, flowers and branch are now
+  // Points of hero.jpg (2,400 by 1,300 pixels, drawn with background-size cover at 50% 42%); the picture drifts, so the
+  // points are placed again at every time step from the picture's current box.
+  const IMG = { w: 2400, h: 1300, px: 0.5, py: 0.42 };
+  const COMB = [235, 300], BLOOMS = [[95, 915], [430, 560], [470, 160]];
+  const BRANCH = [[2470, 675], [2270, 745], [2090, 835], [1960, 930], [1810, 1030], [1630, 1140], [1460, 1245], [1340, 1320]];
+  let photo = false, pic = null;
+  function picture() {
+    const r = art.getBoundingClientRect(), hr = hero.getBoundingClientRect(), bw = art.offsetWidth || 1, bh = art.offsetHeight || 1;
+    const s = Math.max(bw / IMG.w, bh / IMG.h), kx = r.width / bw, ky = r.height / bh;
+    pic = { x0: r.left - hr.left + (bw - IMG.w * s) * IMG.px * kx, y0: r.top - hr.top + (bh - IMG.h * s) * IMG.py * ky, sx: s * kx, sy: s * ky };
+  }
+  const onPic = (ix, iy) => ({ x: pic.x0 + ix * pic.sx, y: pic.y0 + iy * pic.sy });
+  function place() {
+    picture();
+    if (comb) Object.assign(comb, onPic(comb.ix, comb.iy));
+    for (const f of flowers) Object.assign(f, onPic(f.ix, f.iy));
+    if (paths.length) {
+      const P = paths[0];
+      P.pts = BRANCH.map(([x, y]) => onPic(x, y)); P.L = [0];
+      for (let i = 1; i < P.pts.length; i++) P.L.push(P.L[i - 1] + Math.hypot(P.pts[i].x - P.pts[i - 1].x, P.pts[i].y - P.pts[i - 1].y));
+      P.len = P.L[P.L.length - 1];
+    }
+    if (dancer) dancer.dir = Math.atan2(flowers[0].y - comb.y, flowers[0].x - comb.x);
+  }
 
   // ------------------------------------------------------------ paths for the ants
   function bez(p0, c1, c2, p1, lo, hi) {
@@ -130,12 +159,28 @@
       }
       ants.forEach((a) => { a.carry = a.dir < 0; });
     }
+    if (photo) {
+      // the painted scene: bees between its honeycomb and flowers, ants along its branch (from the right edge, the nest
+      // side, down to the left, where the leaves are); nothing else is drawn under them
+      comb = { ix: COMB[0], iy: COMB[1], r: 0 };
+      flowers = BLOOMS.map(([ix, iy], i) => ({ ix, iy, c: C.petal[i], r: 6, sway: 0 }));
+      bees = [];
+      for (let i = 0; i < 6; i++) bees.push({ x: 0, y: 0, vx: 0, vy: 0, a: 0, st: i % 2 ? 'out' : 'home', to: flowers[i % 3], wait: R(0, 2), ph: R(0, TAU), fresh: true });
+      dancer = { u: R(0, 1), dir: 0 };
+      paths = [{ pts: [], L: [0], len: 1, tau: 0 }]; pher = []; nest = null; food = null; ants = [];
+      for (let i = 0; i < 8; i++) ants.push({ br: 0, s: 0, f: R(0, 1), dir: rnd() < 0.5 ? 1 : -1, v: R(34, 48), off: R(18, 40), ph: R(0, TAU), stop: 0, lay: 0 });
+      ants.forEach((a) => { a.carry = a.dir < 0; });
+      place();
+      ants.forEach((a) => { a.s = a.f * paths[0].len; });
+      bees.forEach((e) => { e.x = comb.x + R(-30, 30); e.y = comb.y + R(-30, 30); });
+    }
     paint();
   }
   // the faint drawing under the animals: a honeycomb around the comb, rings of soil around the nest
   function paint() {
     deco = document.createElement('canvas'); deco.width = cv.width; deco.height = cv.height;
     const g = deco.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (photo) return;
     if (comb) {
       const r = 15, dx = r * Math.sqrt(3), reach = phone ? 120 : 230;
       for (let j = -12; j <= 12; j++) {
@@ -163,10 +208,11 @@
 
   // ------------------------------------------------------------ one step of the world
   let clock = 0;
-  const choose = () => { const k = 3, a = (k + paths[0].tau) ** 2, b = (k + paths[1].tau) ** 2; return rnd() < a / (a + b) ? 0 : 1; };
+  const choose = () => { if (paths.length < 2) return 0; const k = 3, a = (k + paths[0].tau) ** 2, b = (k + paths[1].tau) ** 2; return rnd() < a / (a + b) ? 0 : 1; };
   function step(dt) {
     clock += dt;
     const t = clock;
+    if (photo) place();
     // birds: boids; the informed birds also pull towards a slowly wandering goal in the strip above the text
     const top = Math.max(26, text.t - 40);
     // the goal sweeps from side to side along an arch: high over the text, lower in the margins
@@ -233,7 +279,7 @@
           a.br = choose(); a.dir = atFood ? -1 : 1; a.carry = atFood; a.s = atFood ? paths[a.br].len : 0;
           a.stop = atFood ? R(0.4, 1.0) : R(0.6, 1.6); a.off = R(-2.2, 2.2);
         }
-        if ((a.lay -= dt) <= 0) { a.lay = 0.28; const q = along(paths[a.br], a.s); pher.push({ x: q.x - q.ty * a.off * 0.4, y: q.y + q.tx * a.off * 0.4, t }); }
+        if (!photo && (a.lay -= dt) <= 0) { a.lay = 0.28; const q = along(paths[a.br], a.s); pher.push({ x: q.x - q.ty * a.off * 0.4, y: q.y + q.tx * a.off * 0.4, t }); }
       }
       const ev = Math.exp(-dt / 40); paths.forEach((P) => { P.tau *= ev; });
       while (pher.length && t - pher[0].t > 6) pher.shift();
@@ -245,7 +291,8 @@
     const al = (b.lead ? 0.78 : 0.5) * fade(b.x, b.y); if (al < 0.02) return;
     const s = b.s * (b.lead ? 1.08 : 1), flap = b.glide > 0 ? 0.85 : 0.5 + 0.5 * Math.sin(b.ph), span = s * (0.38 + 0.78 * flap), sweep = s * 0.22 * (1 - flap);
     ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(Math.atan2(b.vy, b.vx));
-    ctx.fillStyle = `rgba(${b.lead ? C.lead : C.bird},${al.toFixed(3)})`;
+    const col = photo ? (b.lead ? '58, 66, 64' : '92, 96, 92') : (b.lead ? C.lead : C.bird);    // painted scene: its birds' grey
+    ctx.fillStyle = `rgba(${col},${(photo ? al * 1.1 : al).toFixed(3)})`;
     ctx.beginPath(); ctx.ellipse(0, 0, s * 0.62, s * 0.15, 0, 0, TAU); ctx.fill();
     ctx.beginPath(); ctx.arc(s * 0.62, 0, s * 0.13, 0, TAU); ctx.fill();
     for (const k of [-1, 1]) {
@@ -258,7 +305,7 @@
   }
   function hexPath(x, y, r) { ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; ctx[i ? 'lineTo' : 'moveTo'](x + r * Math.cos(a), y + r * Math.sin(a)); } ctx.closePath(); }
   function drawComb() {
-    if (!comb) return;
+    if (!comb || photo) return;
     const r = comb.r, dx = r * Math.sqrt(3), cells = [[0, 0], [1, 0], [-1, 0], [0.5, -1], [-0.5, -1], [0.5, 1], [-0.5, 1], [1.5, -1], [-1.5, 1], [1, -2], [0, 2], [-1, 2]];
     cells.forEach(([i, j], n) => {
       const x = comb.x + i * dx, y = comb.y + j * r * 1.5, al = fade(x, y);
@@ -268,6 +315,7 @@
     });
   }
   function drawFlowers(t) {
+    if (photo) return;
     for (const f of flowers) {
       const al = fade(f.x, f.y), rot = 0.16 * Math.sin(t * 0.7 + f.sway);
       ctx.save(); ctx.translate(f.x, f.y);
@@ -286,14 +334,15 @@
   }
   function bee(x, y, a, t, ph) {
     const al = fade(x, y); if (al < 0.03) return;
-    const sc = phone ? 1.1 : 1.3, beat = 0.55 + 0.45 * Math.abs(Math.sin(t * 38 + ph));
-    ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(sc, sc); ctx.globalAlpha = al;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.8)'; ctx.strokeStyle = 'rgba(110, 92, 60, 0.4)'; ctx.lineWidth = 0.5;
+    // over the painted scene the bees take the size of its distant bees and softer, warmer colours
+    const sc = photo ? 3.4 * pic.sx : phone ? 1.1 : 1.3, beat = 0.55 + 0.45 * Math.abs(Math.sin(t * 38 + ph));
+    ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(sc, sc); ctx.globalAlpha = al * (photo ? 0.92 : 1);
+    ctx.fillStyle = photo ? 'rgba(255, 252, 240, 0.55)' : 'rgba(255, 255, 255, 0.8)'; ctx.strokeStyle = 'rgba(110, 92, 60, 0.4)'; ctx.lineWidth = photo ? 0.25 : 0.5;
     for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(0.2, s * 2.9, 3.1, 1.7 * beat, s * 0.45, 0, TAU); ctx.fill(); ctx.stroke(); }
-    ctx.fillStyle = C.beeBody; ctx.beginPath(); ctx.ellipse(-1.7, 0, 3.5, 2.4, 0, 0, TAU); ctx.fill();
-    ctx.fillStyle = C.beeStripe; ctx.fillRect(-2.6, -2.2, 0.95, 4.4); ctx.fillRect(-4.3, -1.7, 0.8, 3.4);
-    ctx.fillStyle = C.beeThorax; ctx.beginPath(); ctx.arc(1.4, 0, 1.75, 0, TAU); ctx.fill();
-    ctx.fillStyle = C.beeHead; ctx.beginPath(); ctx.arc(3.25, 0, 1.25, 0, TAU); ctx.fill();
+    ctx.fillStyle = photo ? '#d89a32' : C.beeBody; ctx.beginPath(); ctx.ellipse(-1.7, 0, 3.5, 2.4, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = photo ? '#5a4122' : C.beeStripe; ctx.fillRect(-2.6, -2.2, 0.95, 4.4); ctx.fillRect(-4.3, -1.7, 0.8, 3.4);
+    ctx.fillStyle = photo ? '#8a6128' : C.beeThorax; ctx.beginPath(); ctx.arc(1.4, 0, 1.75, 0, TAU); ctx.fill();
+    ctx.fillStyle = photo ? '#45321c' : C.beeHead; ctx.beginPath(); ctx.arc(3.25, 0, 1.25, 0, TAU); ctx.fill();
     ctx.restore(); ctx.globalAlpha = 1;
   }
   function drawBees(t) {
@@ -304,10 +353,10 @@
     }
     if (dancer) {
       // a straight run that waggles, then a half loop back, the loops alternating sides: a figure of eight
-      const L = 15, run = 0.42, dir = dancer.dir;
+      const L = photo ? 15 * 3.4 * pic.sx / 1.3 : 15, run = 0.42, dir = dancer.dir;
       const at = (v) => {
         const u = v % 1, side = Math.floor(v) % 2 ? 1 : -1;
-        if (u < run) { const f = u / run; return { x: -L / 2 + L * f, y: Math.sin(f * TAU * 6) * 1.6, wag: true }; }
+        if (u < run) { const f = u / run; return { x: -L / 2 + L * f, y: Math.sin(f * TAU * 6) * L * 0.107, wag: true }; }
         const ang = Math.PI * (u - run) / (1 - run);
         return { x: L / 2 * Math.cos(ang), y: side * L / 2 * Math.sin(ang), wag: false };
       };
@@ -318,10 +367,12 @@
     }
   }
   function ant(x, y, a, ph, carry) {
-    const al = fade(x, y) * 0.88; if (al < 0.03) return;
-    const sc = phone ? 1.0 : 1.15, g = Math.sin(ph);
+    // on the painted branch the ants take its scale and the colour of its ants, and pass under the result tiles
+    const below = photo ? Math.max(0, Math.min(1, (floor - y) / 16)) : 1;
+    const al = fade(x, y) * (photo ? 0.95 : 0.88) * below; if (al < 0.03) return;
+    const sc = photo ? 4.2 * pic.sx : phone ? 1.0 : 1.15, g = Math.sin(ph);
     ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(sc, sc);
-    ctx.strokeStyle = ctx.fillStyle = `rgba(${C.ant},${al.toFixed(3)})`; ctx.lineWidth = 0.7; ctx.lineCap = 'round';
+    ctx.strokeStyle = ctx.fillStyle = `rgba(${photo ? '96, 38, 18' : C.ant},${al.toFixed(3)})`; ctx.lineWidth = photo ? 0.55 : 0.7; ctx.lineCap = 'round';
     [-0.7, 0.3, 1.2].forEach((lx, i) => {
       for (const s of [-1, 1]) {
         const swing = (i % 2 ? 1 : -1) * s * g * 1.2;
@@ -338,6 +389,14 @@
   }
   function drawAnts(t) {
     if (!paths.length) return;
+    if (photo) {                          // the painted branch: only the ants, on the bark below the painted ones
+      for (const a of ants) {
+        const p = along(paths[0], a.s), sc = 4.2 * pic.sx, off = -(a.off * pic.sx + Math.sin(a.s * 0.05 + a.ph * 0.2) * sc * 0.8);
+        ant(p.x - p.ty * off, p.y + p.tx * off, Math.atan2(p.ty * a.dir, p.tx * a.dir) + Math.sin(a.ph * 0.5) * 0.08,
+          a.stop > 0 ? a.ph + Math.sin(t * 9) : a.ph, a.carry);
+      }
+      return;
+    }
     // each path is drawn as strong as its share of the marks; fresh marks are the dots the ants leave
     const tot = paths[0].tau + paths[1].tau + 2;
     ctx.lineCap = 'round';
@@ -375,6 +434,7 @@
   function size() {
     dpr = Math.min(2, window.devicePixelRatio || 1); W = hero.clientWidth; H = hero.clientHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    photo = !!art && W >= 961 && /hero\.jpg/.test(getComputedStyle(art).backgroundImage);
     measure(); build(); clock = 0;
     if (calm) { for (let i = 0; i < 1500; i++) step(1 / 30); }
     draw();
