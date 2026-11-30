@@ -1,4 +1,4 @@
-/* Behaviour of the NatureSwarm project page: navigation state, reveals, the small swarm in the hero, figure zoom,
+/* Behaviour of the NatureSwarm project page: navigation state, reveals, figure zoom,
  * copy buttons, the recorded clips of the Method section, the video block and the grid of featured recordings.
  * The interactive blocks of the lab are in js/lab.js, the result charts in js/charts.js. Author: Kunlun Zhu. */
 (function () {
@@ -37,39 +37,7 @@
     setTimeout(showAll, 4000);          // nothing stays hidden if the observer never fires
   }
 
-  // ------------------------------------------------------------------ a small swarm in the hero
-  (function heroSwarm() {
-    const cv = $('#hero-swarm'); if (!cv || calm || !('IntersectionObserver' in window)) return;
-    const ctx = cv.getContext('2d'), hero = cv.parentElement; let W = 0, H = 0, dpr = 1, run = false, raf = 0;
-    const N = 26, B = []; const mouse = { x: -999, y: -999 };
-    const size = () => { dpr = Math.min(2, window.devicePixelRatio || 1); W = hero.clientWidth; H = hero.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
-    size(); window.addEventListener('resize', size);
-    let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    for (let i = 0; i < N; i++) B.push({ x: rnd() * W, y: H * (0.04 + rnd() * 0.1), home: H * (0.05 + (i % 5) * 0.012), vx: 0.6 + rnd() * 0.6, vy: (rnd() - 0.5) * 0.4, ph: rnd() * 6.3 });
-    hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-    hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
-    const tick = (now) => {
-      if (!run) return;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      for (const b of B) {
-        let ax = 0, ay = 0, cx = 0, cy = 0, vx = 0, vy = 0, n = 0;
-        for (const o of B) { if (o === b) continue; const dx = o.x - b.x, dy = o.y - b.y, d2 = dx * dx + dy * dy; if (d2 < 120 * 120) { n++; cx += o.x; cy += o.y; vx += o.vx; vy += o.vy; if (d2 < 26 * 26) { ax -= dx * 0.012; ay -= dy * 0.012; } } }
-        if (n) { ax += (cx / n - b.x) * 0.0006 + (vx / n - b.vx) * 0.03; ay += (cy / n - b.y) * 0.0006 + (vy / n - b.vy) * 0.03; }
-        const mx = b.x - mouse.x, my = b.y - mouse.y, md = Math.hypot(mx, my); if (md < 130) { ax += mx / md * 0.25; ay += my / md * 0.25; }
-        // keep clear of the headline: a soft push out of the central ellipse
-        const ex = (b.x - W / 2) / (W * 0.4), ey = (b.y - H * 0.47) / (H * 0.4), ee = ex * ex + ey * ey; if (ee < 1) { ay += (ey < 0 ? -1 : 1) * (1 - ee) * 0.09; ax += (ex < 0 ? -1 : 1) * (1 - ee) * 0.02; }
-        ay += ((b.home) - b.y) * 0.0004; ax += 0.004;
-        b.vx += ax; b.vy += ay; const sp = Math.hypot(b.vx, b.vy), cap = 1.5; if (sp > cap) { b.vx *= cap / sp; b.vy *= cap / sp; } if (sp < 0.5) { b.vx *= 1.06; }
-        b.x += b.vx; b.y += b.vy; if (b.x > W + 20) b.x = -20; if (b.x < -20) b.x = W + 20; if (b.y < 10) b.vy += 0.05; if (b.y > H * 0.86) b.vy -= 0.05;
-        const a = Math.atan2(b.vy, b.vx), f = 0.6 + 0.4 * Math.abs(Math.sin(now / 130 + b.ph));
-        const fx = (b.x - W / 2) / (W * 0.43), fy = (b.y - H * 0.47) / (H * 0.43), fade = Math.max(0, Math.min(1, (fx * fx + fy * fy - 0.95) * 3));
-        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(a); ctx.fillStyle = `rgba(21,48,43,${(0.42 * fade).toFixed(3)})`;
-        ctx.beginPath(); ctx.moveTo(5, 0); ctx.quadraticCurveTo(0, -6 * f, -6, -8 * f); ctx.quadraticCurveTo(-2, -2, -4, 0); ctx.quadraticCurveTo(-2, 2, -6, 8 * f); ctx.quadraticCurveTo(0, 6 * f, 5, 0); ctx.fill(); ctx.restore();
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    new IntersectionObserver((es) => { run = es[es.length - 1].isIntersecting; cancelAnimationFrame(raf); if (run) raf = requestAnimationFrame(tick); }).observe(hero);
-  })();
+  // the animals of the hero are drawn by js/hero-life.js
 
   // ------------------------------------------------------------------ figure zoom (any element with data-full), copy
   const box = $('#lightbox');
