@@ -1,5 +1,5 @@
 {
- "source": "Plotted values of the manuscript's figures and the stored PandemicEnv confirmation, exported by scripts/viz/export_results.py",
+ "source": "Plotted values of the manuscript's figures (paper v84, 30 November 2026) and the values of the Supplementary Notes they cite; first exported by scripts/viz/export_results.py, brought to v84 by hand (see each block's 'of' and 'source')",
  "scaling": {
   "figure": "Fig. 3f",
   "models": [
@@ -42,12 +42,13 @@
       128
      ],
      "y": [
-      72.45,
-      83.0,
-      77.0,
-      77.45,
-      75.5
-     ]
+      78.9,
+      80.4,
+      76.3,
+      73.2,
+      72.9
+     ],
+     "setting": "default (neighbour sharing, fading after 10 time steps)"
     },
     "episodes": {
      "8": [
@@ -93,7 +94,14 @@
     },
     "note": "behind at every size",
     "gap128": -61.7,
-    "threshold_is": "same model"
+    "threshold_is": "same model",
+    "two_level": [
+     57.4,
+     72.0,
+     60.8,
+     62.2,
+     60.4
+    ]
    },
    {
     "model": "Gemini 3.1 Flash-Lite",
@@ -134,12 +142,13 @@
       128
      ],
      "y": [
-      77.3,
-      83.6,
-      82.1,
-      82.0,
-      78.85
-     ]
+      86.6,
+      84.8,
+      80.6,
+      78.6,
+      80.8
+     ],
+     "setting": "default (neighbour sharing, fading after 10 time steps)"
     },
     "episodes": {
      "8": [
@@ -185,7 +194,21 @@
     },
     "note": "estimated crossover at 21.0 drones",
     "gap128": -20.4,
-    "threshold_is": "same model"
+    "threshold_is": "same model",
+    "two_level": [
+     79.4,
+     73.7,
+     65.2,
+     68.8,
+     67.5
+    ],
+    "district": [
+     88.2,
+     86.6,
+     86.6,
+     84.2,
+     83.7
+    ]
    },
    {
     "model": "Gemini 2.5 Flash-Lite",
@@ -226,12 +249,13 @@
       128
      ],
      "y": [
-      81.7,
-      83.8,
-      83.55,
-      82.6,
-      82.45
-     ]
+      77.3,
+      87.5,
+      80.3,
+      83.5,
+      82.5
+     ],
+     "setting": "default (neighbour sharing, fading after 10 time steps)"
     },
     "episodes": {
      "8": [
@@ -277,7 +301,21 @@
     },
     "note": "estimated crossover at 9.9 drones",
     "gap128": -31.6,
-    "threshold_is": "same model"
+    "threshold_is": "same model",
+    "two_level": [
+     68.5,
+     58.1,
+     52.1,
+     48.7,
+     50.3
+    ],
+    "district": [
+     87.7,
+     84.5,
+     77.0,
+     75.7,
+     77.4
+    ]
    },
    {
     "model": "Gemini 4 Argon",
@@ -306,9 +344,9 @@
       128
      ],
      "y": [
-      84.15,
-      81.65,
-      80.1
+      84.14,
+      81.68,
+      80.08
      ]
     },
     "episodes": {
@@ -349,54 +387,8 @@
     "gap128": 6.4,
     "threshold_is": "three smaller models"
    }
-  ]
- },
- "adaptive": {
-  "figure": "Fig. 2d",
-  "model": "Gemini 2.5 Flash-Lite",
-  "sizes": [
-   8,
-   16,
-   32,
-   64,
-   128
   ],
-  "coordinator": [
-   78.2,
-   72.1,
-   65.9,
-   60.1,
-   47.1
-  ],
-  "threshold": [
-   74.1,
-   76.0,
-   76.0,
-   78.0,
-   78.7
-  ],
-  "teamwide": [
-   79.6,
-   76.3,
-   72.0,
-   65.9,
-   71.4
-  ],
-  "adaptive": [
-   78.2,
-   84.0,
-   85.8,
-   79.2,
-   81.5
-  ],
-  "natureswarm": [
-   81.9,
-   84.0,
-   85.8,
-   79.2,
-   81.5
-  ],
-  "gap128": 34.4
+  "of": "means of the two worlds and seeds 0 to 2; NatureSwarm in its default setting (Supplementary Note 34); district and two-level coordinators from the stored episodes Fig. 3f draws (Supplementary Notes 30 and 33)"
  },
  "tokens": {
   "figure": "Fig. 3d",
@@ -445,7 +437,7 @@
    512,
    1024
   ],
-  "of": "mean of the simple and the complex world",
+  "of": "mean of the simple and the complex world (Fig. 2f; the message board from Supplementary Note 34)",
   "coordinator": {
    "rescued": [
     86.0,
@@ -485,6 +477,20 @@
     "256": 0.345,
     "512": 0.706,
     "1024": 1.379
+   }
+  },
+  "board": {
+   "rescued": [
+    73.5,
+    75.3,
+    75.3,
+    70.8
+   ],
+   "price": {
+    "128": 0.729,
+    "256": 2.657,
+    "512": 9.608,
+    "1024": 37.623
    }
   }
  },
@@ -1058,406 +1064,613 @@
  },
  "law": {
   "figure": "Fig. 4e,f",
-  "form": "advantage = intercept + slope x log2(team size), in percentage points",
-  "equation": "D(N) = d8 - beta x log2(N/8); n_star = 8 x 2^(d8/beta); d8 and beta in percentage points",
+  "form": "S(N) = S8 - beta x log2(N/8): the share of victims the coordinator rescues (%), fitted on 8 to 32 drones",
+  "equation": "S(N) = S8 - beta x log2(N/8); N* = 8 x 2^((S8 - T)/beta); S8 and T in % of victims, beta in points per doubling",
+  "source": "S8, beta, its 95% CI and N*: Supplementary Note 11 table; observed and predicted rescues: experiments/law_r18/b1_results.json (Fig. 4e,f); T: mean score of the same model's response-threshold drones over the sizes they ran (Methods M5); the four new models: experiments/law_r18/l7 (beta = kappa g, predictions written before their larger teams ran)",
+  "band": [
+   78.9,
+   82.7
+  ],
+  "mae": {
+   "six": 3.2,
+   "seven": 4.7,
+   "larger": 5.8,
+   "new": 5.01
+  },
+  "corr": 0.83,
+  "predicted_teams": 17,
   "models": [
    {
-    "model": "Gemini 4 Argon",
-    "intercept": 10.5613,
-    "slope": -1.8229,
-    "d8": 5.09,
-    "beta": 1.82,
-    "n_star": 55.47,
+    "model": "Gemini 2.5 Flash-Lite",
+    "group": "seven",
+    "S8": 85.069,
+    "beta": 9.954,
+    "beta_ci": [
+     3.0,
+     17.0
+    ],
+    "T": 82.7,
+    "T_exact": 82.7,
+    "n_star": 9.4,
+    "n_star_text": "9.4",
     "fitted_on": [
      8,
+     16,
      32
     ],
+    "last": 128,
     "points": [
      {
       "n": 8,
-      "observed": 5.1,
+      "observed": 87.7,
+      "fitted": true
+     },
+     {
+      "n": 16,
+      "observed": 69.8,
       "fitted": true
      },
      {
       "n": 32,
-      "observed": 1.4,
+      "observed": 67.8,
       "fitted": true
      },
      {
       "n": 64,
-      "observed": 1.2,
+      "observed": 58.3,
       "fitted": false,
-      "predicted": -0.4,
-      "half": 11.1,
-      "inside": true,
+      "predicted": 55.2,
       "late": false
      },
      {
       "n": 128,
-      "observed": 2.7,
+      "observed": 50.9,
       "fitted": false,
-      "predicted": -2.2,
-      "half": 22.2,
-      "inside": true,
+      "predicted": 45.3,
+      "late": false
+     }
+    ]
+   },
+   {
+    "model": "Gemini 3.1 Flash-Lite",
+    "group": "seven",
+    "S8": 89.998,
+    "beta": 8.42,
+    "beta_ci": [
+     5.1,
+     11.7
+    ],
+    "T": 78.9,
+    "T_exact": 78.947,
+    "n_star": 19.9,
+    "n_star_text": "19.9",
+    "fitted_on": [
+     8,
+     16,
+     32
+    ],
+    "last": 128,
+    "points": [
+     {
+      "n": 8,
+      "observed": 88.2,
+      "fitted": true
+     },
+     {
+      "n": 16,
+      "observed": 85.2,
+      "fitted": true
+     },
+     {
+      "n": 32,
+      "observed": 71.4,
+      "fitted": true
+     },
+     {
+      "n": 64,
+      "observed": 63.0,
+      "fitted": false,
+      "predicted": 64.7,
+      "late": false
+     },
+     {
+      "n": 128,
+      "observed": 58.0,
+      "fitted": false,
+      "predicted": 56.3,
+      "late": false
+     }
+    ]
+   },
+   {
+    "model": "gpt-oss 20B",
+    "group": "seven",
+    "S8": 74.576,
+    "beta": 11.227,
+    "beta_ci": [
+     5.9,
+     20.1
+    ],
+    "T": 79.2,
+    "T_exact": 79.245,
+    "n_star": null,
+    "n_star_text": "below 8",
+    "fitted_on": [
+     8,
+     16,
+     32
+    ],
+    "last": 128,
+    "points": [
+     {
+      "n": 8,
+      "observed": 74.3,
+      "fitted": true
+     },
+     {
+      "n": 16,
+      "observed": 63.9,
+      "fitted": true
+     },
+     {
+      "n": 32,
+      "observed": 51.9,
+      "fitted": true
+     },
+     {
+      "n": 64,
+      "observed": 27.6,
+      "fitted": false,
+      "predicted": 40.9,
+      "late": false
+     },
+     {
+      "n": 128,
+      "observed": 15.0,
+      "fitted": false,
+      "predicted": 29.7,
+      "late": false
+     }
+    ]
+   },
+   {
+    "model": "Gemini 4 Argon",
+    "group": "seven",
+    "S8": 93.056,
+    "beta": 3.27,
+    "beta_ci": [
+     -1.3,
+     7.4
+    ],
+    "T": null,
+    "T_exact": null,
+    "n_star": null,
+    "n_star_text": null,
+    "fitted_on": [
+     8,
+     32
+    ],
+    "last": 1024,
+    "points": [
+     {
+      "n": 8,
+      "observed": 93.1,
+      "fitted": true
+     },
+     {
+      "n": 32,
+      "observed": 86.5,
+      "fitted": true
+     },
+     {
+      "n": 64,
+      "observed": 86.6,
+      "fitted": false,
+      "predicted": 83.2,
+      "late": false
+     },
+     {
+      "n": 128,
+      "observed": 86.0,
+      "fitted": false,
+      "predicted": 80.0,
       "late": false
      },
      {
       "n": 256,
-      "observed": 1.4,
+      "observed": 85.3,
       "fitted": false,
-      "predicted": -4.0,
-      "half": 33.3,
-      "inside": true,
+      "predicted": 76.7,
       "late": true
      },
      {
       "n": 512,
-      "observed": 1.3,
+      "observed": 83.6,
       "fitted": false,
-      "predicted": -5.8,
-      "half": 44.4,
-      "inside": true,
+      "predicted": 73.4,
       "late": true
      },
      {
       "n": 1024,
-      "observed": 2.4,
+      "observed": 84.1,
       "fitted": false,
-      "predicted": -7.7,
-      "half": 55.4,
-      "inside": true,
+      "predicted": 70.2,
       "late": true
      }
-    ],
-    "last": 1024
+    ]
    },
    {
     "model": "Gemini 3.6 Flash",
-    "intercept": 12.7572,
-    "slope": -1.6975,
-    "d8": 7.66,
-    "beta": 1.7,
-    "n_star": 182.93,
+    "group": "seven",
+    "S8": 92.448,
+    "beta": 4.196,
+    "beta_ci": [
+     0.6,
+     6.8
+    ],
+    "T": null,
+    "T_exact": null,
+    "n_star": null,
+    "n_star_text": null,
     "fitted_on": [
      8,
      16,
      32
     ],
+    "last": 128,
     "points": [
      {
       "n": 8,
-      "observed": 8.1,
+      "observed": 92.8,
       "fitted": true
      },
      {
       "n": 16,
-      "observed": 5.1,
+      "observed": 87.5,
       "fitted": true
      },
      {
       "n": 32,
-      "observed": 4.7,
+      "observed": 84.4,
       "fitted": true
      },
      {
       "n": 64,
-      "observed": 5.5,
+      "observed": 85.3,
       "fitted": false,
-      "predicted": 2.6,
-      "half": 10.0,
-      "inside": true,
+      "predicted": 79.9,
       "late": true
      },
      {
       "n": 128,
-      "observed": 2.2,
+      "observed": 81.4,
       "fitted": false,
-      "predicted": 0.9,
-      "half": 20.1,
-      "inside": true,
+      "predicted": 75.7,
       "late": true
      }
-    ],
-    "last": 128
+    ]
    },
    {
     "model": "Gemini 2.5 Flash",
-    "intercept": 15.535,
-    "slope": -3.3758,
-    "d8": 5.41,
-    "beta": 3.38,
-    "n_star": 24.28,
+    "group": "seven",
+    "S8": 90.191,
+    "beta": 5.874,
+    "beta_ci": [
+     -0.1,
+     13.7
+    ],
+    "T": null,
+    "T_exact": null,
+    "n_star": null,
+    "n_star_text": null,
     "fitted_on": [
      8,
      16,
      32
     ],
+    "last": 128,
     "points": [
      {
       "n": 8,
-      "observed": 4.2,
+      "observed": 88.9,
       "fitted": true
      },
      {
       "n": 16,
-      "observed": 4.5,
+      "observed": 86.9,
       "fitted": true
      },
      {
       "n": 32,
-      "observed": -2.6,
+      "observed": 77.1,
       "fitted": true
      },
      {
       "n": 64,
-      "observed": -8.5,
+      "observed": 71.3,
       "fitted": false,
-      "predicted": -4.7,
-      "half": 9.9,
-      "inside": true,
+      "predicted": 72.6,
       "late": true
      },
      {
       "n": 128,
-      "observed": -12.0,
+      "observed": 67.2,
       "fitted": false,
-      "predicted": -8.1,
-      "half": 19.9,
-      "inside": true,
+      "predicted": 66.7,
       "late": true
      }
-    ],
-    "last": 128
+    ]
    },
    {
     "model": "Llama 4 Maverick",
-    "intercept": 18.7178,
-    "slope": -5.488,
-    "d8": 2.25,
-    "beta": 5.49,
-    "n_star": 10.63,
+    "group": "seven",
+    "S8": 87.037,
+    "beta": 7.986,
+    "beta_ci": [
+     4.5,
+     11.5
+    ],
+    "T": null,
+    "T_exact": null,
+    "n_star": null,
+    "n_star_text": null,
     "fitted_on": [
      8,
      16,
      32
     ],
+    "last": 128,
     "points": [
      {
       "n": 8,
-      "observed": 1.2,
+      "observed": 85.9,
       "fitted": true
      },
      {
       "n": 16,
-      "observed": -1.0,
+      "observed": 81.4,
       "fitted": true
      },
      {
       "n": 32,
-      "observed": -9.8,
+      "observed": 69.9,
       "fitted": true
      },
      {
       "n": 64,
-      "observed": -13.5,
+      "observed": 66.2,
       "fitted": false,
-      "predicted": -14.2,
-      "half": 10.1,
+      "predicted": 63.1,
+      "late": true
+     },
+     {
+      "n": 128,
+      "observed": 54.6,
+      "fitted": false,
+      "predicted": 55.1,
+      "late": true
+     }
+    ]
+   },
+   {
+    "model": "Gemini 3.5 Flash-Lite",
+    "group": "new",
+    "S8": 87.181,
+    "beta": 6.857,
+    "beta_ci": null,
+    "T": 76.9,
+    "T_exact": 76.852,
+    "T_of": "8 to 32 drones",
+    "n_star": null,
+    "n_star_text": null,
+    "fitted_on": [
+     8,
+     16,
+     32
+    ],
+    "last": 128,
+    "points": [
+     {
+      "n": 8,
+      "observed": 82.4,
+      "fitted": true
+     },
+     {
+      "n": 16,
+      "observed": 84.4,
+      "fitted": true
+     },
+     {
+      "n": 32,
+      "observed": 74.2,
+      "fitted": true
+     },
+     {
+      "n": 64,
+      "observed": 68.1,
+      "fitted": false,
+      "predicted": 66.6,
       "inside": true,
       "late": true
      },
      {
       "n": 128,
-      "observed": -24.6,
+      "observed": 41.4,
       "fitted": false,
-      "predicted": -19.7,
-      "half": 20.2,
+      "predicted": 59.8,
+      "inside": false,
+      "late": true
+     }
+    ],
+    "behind128": {
+     "predicted": true,
+     "observed": true
+    }
+   },
+   {
+    "model": "Gemini 3.8 Flash",
+    "group": "new",
+    "S8": 88.178,
+    "beta": 1.72,
+    "beta_ci": null,
+    "T": 77.7,
+    "T_exact": 77.739,
+    "T_of": "8 to 32 drones",
+    "n_star": null,
+    "n_star_text": null,
+    "fitted_on": [
+     8,
+     16,
+     32
+    ],
+    "last": 128,
+    "points": [
+     {
+      "n": 8,
+      "observed": 87.3,
+      "fitted": true
+     },
+     {
+      "n": 16,
+      "observed": 87.5,
+      "fitted": true
+     },
+     {
+      "n": 32,
+      "observed": 84.6,
+      "fitted": true
+     },
+     {
+      "n": 64,
+      "observed": 84.8,
+      "fitted": false,
+      "predicted": 83.0,
+      "inside": true,
+      "late": true
+     },
+     {
+      "n": 128,
+      "observed": 85.2,
+      "fitted": false,
+      "predicted": 81.3,
       "inside": true,
       "late": true
      }
     ],
-    "last": 128
+    "behind128": {
+     "predicted": false,
+     "observed": false
+    }
    },
    {
-    "model": "Gemini 3.1 Flash-Lite",
-    "intercept": 19.0394,
-    "slope": -5.8738,
-    "d8": 1.42,
-    "beta": 5.87,
-    "n_star": 9.46,
+    "model": "Gemini 4 Carbon",
+    "group": "new",
+    "S8": 97.229,
+    "beta": 4.019,
+    "beta_ci": null,
+    "T": 72.4,
+    "T_exact": 72.415,
+    "T_of": "8 to 32 drones",
+    "n_star": null,
+    "n_star_text": null,
     "fitted_on": [
      8,
      16,
      32
     ],
+    "last": 128,
     "points": [
      {
       "n": 8,
-      "observed": 0.5,
+      "observed": 95.8,
       "fitted": true
      },
      {
       "n": 16,
-      "observed": -2.5,
+      "observed": 92.4,
       "fitted": true
      },
      {
       "n": 32,
-      "observed": -11.3,
+      "observed": 91.4,
       "fitted": true
      },
      {
       "n": 64,
-      "observed": -16.1,
+      "observed": 87.4,
       "fitted": false,
-      "predicted": -16.2,
-      "half": 10.2,
+      "predicted": 85.2,
       "inside": true,
-      "late": false
+      "late": true
      },
      {
       "n": 128,
-      "observed": -20.4,
+      "observed": 85.5,
       "fitted": false,
-      "predicted": -22.1,
-      "half": 20.3,
+      "predicted": 81.2,
       "inside": true,
-      "late": false
+      "late": true
      }
     ],
-    "last": 128
+    "behind128": {
+     "predicted": false,
+     "observed": false
+    }
    },
    {
-    "model": "Gemini 2.5 Flash-Lite",
-    "intercept": 23.1867,
-    "slope": -8.6227,
-    "d8": -2.68,
-    "beta": 8.62,
-    "n_star": 6.45,
+    "model": "Gemini 4 Hydrogen",
+    "group": "new",
+    "S8": 95.416,
+    "beta": 3.557,
+    "beta_ci": null,
+    "T": 78.6,
+    "T_exact": 78.588,
+    "T_of": "8 to 32 drones",
+    "n_star": null,
+    "n_star_text": null,
     "fitted_on": [
      8,
      16,
      32
     ],
+    "last": 128,
     "points": [
      {
       "n": 8,
-      "observed": 0.5,
+      "observed": 94.9,
       "fitted": true
      },
      {
       "n": 16,
-      "observed": -17.6,
+      "observed": 90.5,
       "fitted": true
      },
      {
       "n": 32,
-      "observed": -16.8,
+      "observed": 90.2,
       "fitted": true
      },
      {
       "n": 64,
-      "observed": -26.0,
+      "observed": 84.9,
       "fitted": false,
-      "predicted": -28.5,
-      "half": 10.0,
+      "predicted": 84.7,
       "inside": true,
-      "late": false
+      "late": true
      },
      {
       "n": 128,
-      "observed": -31.6,
+      "observed": 73.4,
       "fitted": false,
-      "predicted": -37.2,
-      "half": 20.0,
+      "predicted": 81.2,
       "inside": true,
-      "late": false
+      "late": true
      }
     ],
-    "last": 128
-   },
-   {
-    "model": "gpt-oss 20B",
-    "intercept": 8.2369,
-    "slope": -6.9734,
-    "d8": -12.68,
-    "beta": 6.97,
-    "n_star": 2.27,
-    "fitted_on": [
-     8,
-     16,
-     32
-    ],
-    "points": [
-     {
-      "n": 8,
-      "observed": -13.2,
-      "fitted": true
-     },
-     {
-      "n": 16,
-      "observed": -18.6,
-      "fitted": true
-     },
-     {
-      "n": 32,
-      "observed": -27.1,
-      "fitted": true
-     },
-     {
-      "n": 64,
-      "observed": -48.6,
-      "fitted": false,
-      "predicted": -33.6,
-      "half": 4.2,
-      "inside": false,
-      "late": false
-     },
-     {
-      "n": 128,
-      "observed": -61.7,
-      "fitted": false,
-      "predicted": -40.6,
-      "half": 8.3,
-      "inside": false,
-      "late": false
-     }
-    ],
-    "last": 128
-   }
-  ],
-  "inside": 15,
-  "predicted_teams": 17,
-  "candidates": [
-   {
-    "name": "the law",
-    "error": 5.4,
-    "chosen": true
-   },
-   {
-    "name": "saturating",
-    "error": 5.4,
-    "chosen": false
-   },
-   {
-    "name": "mechanistic",
-    "error": 7.6,
-    "chosen": false
-   },
-   {
-    "name": "persistence",
-    "error": 7.9,
-    "chosen": false
-   },
-   {
-    "name": "one slope",
-    "error": 13.6,
-    "chosen": false
-   },
-   {
-    "name": "line in N",
-    "error": 28.8,
-    "chosen": false
+    "behind128": {
+     "predicted": false,
+     "observed": true
+    }
    }
   ]
  },
@@ -1517,9 +1730,9 @@
   }
  },
  "pandemic": {
-  "figure": "Supplementary Fig. 29 and Supplementary Note 20",
-  "of": "registered confirmation, counties around Dallas, seeds 300 to 302, mean over seeds",
-  "outcome": "infections averted against no action on the same seed (%): the variant's (primary) and all (secondary)",
+  "figure": "Fig. 2h",
+  "of": "registered confirmation P6, counties around Dallas, seeds 400 to 402, mean over seeds; NatureSwarm with general alerts",
+  "outcome": "infections averted against no action on the same seed (%): the variant's (the task's score; Supplementary Note 34, one decimal) and all (Supplementary Note 32, whole points)",
   "sizes": [
    16,
    32,
@@ -1529,120 +1742,124 @@
   ],
   "models": [
    {
-    "model": "Gemini 2.5 Flash-Lite",
+    "model": "Gemini 3.1 Flash-Lite",
     "natureswarm": [
-     44.9,
-     65.6,
-     78.9,
-     78.4,
-     75.2
+     50.5,
+     73.2,
+     84.0,
+     87.9,
+     94.4
     ],
     "coordinator": [
-     38.4,
-     25.2,
-     48.4,
-     66.2,
-     52.2
+     11.1,
+     32.2,
+     41.2,
+     20.0,
+     26.4
+    ],
+    "board": [
+     37.2,
+     33.7,
+     40.2,
+     12.2,
+     null
     ],
     "natureswarm_all": [
-     24.7,
-     26.8,
-     28.0,
-     22.4,
-     12.9
+     40,
+     49,
+     48,
+     51,
+     52
     ],
     "coordinator_all": [
-     32.8,
-     32.7,
-     38.1,
-     41.5,
-     32.8
+     19,
+     27,
+     35,
+     35,
+     27
     ]
    },
    {
-    "model": "Gemini 3.1 Flash-Lite",
+    "model": "Gemini 2.5 Flash-Lite",
     "natureswarm": [
-     55.8,
-     68.9,
-     73.6,
-     81.7,
-     81.3
+     55.6,
+     72.2,
+     85.2,
+     87.2,
+     93.6
     ],
     "coordinator": [
-     3.8,
-     3.8,
-     56.7,
-     48.3,
-     12.3
+     21.4,
+     43.1,
+     44.5,
+     60.0,
+     45.9
+    ],
+    "board": [
+     34.9,
+     35.0,
+     35.3,
+     18.9,
+     39.9
     ],
     "natureswarm_all": [
-     26.7,
-     25.9,
-     25.2,
-     22.3,
-     13.8
+     42,
+     48,
+     49,
+     51,
+     52
     ],
     "coordinator_all": [
-     21.1,
-     24.1,
-     40.1,
-     36.9,
-     30.8
+     24,
+     35,
+     36,
+     44,
+     29
     ]
    }
   ],
   "detection": [
-   31.1,
-   52.0,
-   75.6,
-   79.9,
-   79.8
+   32.0,
+   66.7,
+   75.4,
+   76.9,
+   81.2
   ],
   "detection_all": [
-   10.6,
-   20.6,
-   25.8,
-   23.1,
-   15.2
+   13,
+   34,
+   32,
+   23,
+   18
   ],
-  "natureswarm_minus_detection": {
-   "mean": 6.7,
-   "lo": 4.6,
-   "hi": 9.5,
-   "supported": true
-  },
   "natureswarm_minus_coordinator": {
-   "mean": 34.9,
-   "lo": 22.4,
-   "hi": 50.3,
-   "supported": true
+   "mean": 43.8,
+   "lo": 35.0,
+   "hi": 52.5
   },
   "natureswarm_minus_coordinator_all": {
-   "mean": -10.2,
-   "lo": -13.1,
-   "hi": -7.7,
-   "supported": false
+   "mean": 17.4,
+   "lo": 14.8,
+   "hi": 19.4
   },
-  "natureswarm_minus_detection_by_size": [
-   19.3,
-   15.2,
-   0.6,
-   0.1,
-   -1.6
-  ]
+  "natureswarm_minus_detection": {
+   "mean": 11.9,
+   "lo": 9.9,
+   "hi": 14.2
+  }
  },
  "natureenv": {
   "figure": "Fig. 3a,b",
   "of": "mean over models and seeds; score from 0 to 100",
   "names": {
-   "hierarchy": "Coordinator",
+   "hierarchy": "Central coordinator",
    "bee": "Bee design",
    "ant": "Ant design",
    "broadcast": "Broadcast",
    "solitary": "Solitary agents",
    "flock": "Flock design",
-   "board": "Shared board",
-   "roost-v3": "NatureSwarm, whole-network relay"
+   "board": "Message board",
+   "roost-v3": "NatureSwarm with network-wide sharing"
   },
   "main": {
    "figure": "Fig. 3a",
@@ -1808,5 +2025,148 @@
     }
    ]
   }
+ },
+ "board": {
+  "figure": "Supplementary Note 34",
+  "sizes": [
+   8,
+   16,
+   32,
+   64,
+   128
+  ],
+  "of": "victims rescued (%), means of Gemini 2.5 Flash-Lite and Gemini 3.1 Flash-Lite, both worlds of the scale study, seeds 0 to 2",
+  "board": [
+   76.2,
+   76.1,
+   68.9,
+   66.1,
+   68.1
+  ],
+  "natureswarm": [
+   81.9,
+   86.2,
+   80.4,
+   81.1,
+   81.6
+  ],
+  "coordinator": [
+   88.0,
+   77.5,
+   69.6,
+   60.6,
+   54.5
+  ],
+  "threshold": [
+   79.6,
+   81.8,
+   80.6,
+   81.7,
+   80.4
+  ],
+  "argon": {
+   "sizes": [
+    32,
+    64,
+    128
+   ],
+   "of": "Gemini 4 Argon, means of the simple and the complex world, seeds 0 to 2",
+   "board": [
+    68.5,
+    69.8,
+    73.5
+   ],
+   "natureswarm": [
+    84.1,
+    81.7,
+    80.1
+   ],
+   "coordinator": [
+    86.5,
+    86.6,
+    85.6
+   ]
+  }
+ },
+ "failures": {
+  "figure": "Supplementary Note 23",
+  "of": "64 drones, two smaller models, 16 new world instances; NatureSwarm minus each central design, points, with 95% CIs",
+  "conditions": [
+   "Shared area, silent base",
+   "Shared area, radio loss",
+   "Coupled world, silent base",
+   "Coupled world, radio loss"
+  ],
+  "short": [
+   "Shared,\nsilent base",
+   "Shared,\nradio loss",
+   "Coupled,\nsilent base",
+   "Coupled,\nradio loss"
+  ],
+  "designs": [
+   {
+    "name": "Coordinator with the planner tool",
+    "lead": [
+     9.9,
+     16.9,
+     15.9,
+     11.1
+    ],
+    "lo": [
+     6.6,
+     15.0,
+     13.5,
+     8.4
+    ],
+    "hi": [
+     13.4,
+     18.8,
+     18.4,
+     14.0
+    ]
+   },
+   {
+    "name": "Coordinator deciding for its own district",
+    "lead": [
+     26.2,
+     22.5,
+     36.1,
+     24.3
+    ],
+    "lo": [
+     21.5,
+     19.7,
+     32.4,
+     22.5
+    ],
+    "hi": [
+     30.9,
+     25.5,
+     39.5,
+     26.0
+    ]
+   },
+   {
+    "name": "Two-level coordinator",
+    "lead": [
+     46.9,
+     37.8,
+     36.3,
+     29.9
+    ],
+    "lo": [
+     42.7,
+     35.1,
+     33.3,
+     28.3
+    ],
+    "hi": [
+     51.0,
+     40.9,
+     39.0,
+     31.6
+    ]
+   }
+  ]
  }
 }

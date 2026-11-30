@@ -37,11 +37,11 @@
     'or/openai/gpt-oss-20b': 'gpt-oss 20B', 'or/google/gemma-3-12b-it': 'Gemma 3 12B' };
   // a trace carries the code name of a design; the panel shows the paper's name (the list's own titles come first)
   const DESIGNS = { bee: 'Bee design', ant: 'Ant design', hierarchy: 'Coordinator', solitary: 'Solitary agents', flock: 'Flock design', broadcast: 'Broadcast',
-    'roost-v3': 'NatureSwarm, whole-network relay', 'roost-v1': 'NatureSwarm, whole-network relay', 'team-wide NatureSwarm': 'NatureSwarm, whole-network relay',
+    'roost-v3': 'NatureSwarm with network-wide sharing', 'roost-v1': 'NatureSwarm with network-wide sharing', 'team-wide NatureSwarm': 'NatureSwarm with network-wide sharing',
     'neighbour-only NatureSwarm': 'NatureSwarm', 'matched control': 'Matched control', 'two-level coordinator': 'Two-level coordinator',
     'response-threshold drones': 'Response-threshold drones',
     coordinator: 'Coordinator', coordinator_gate: 'Coordinator with NatureSwarm\'s evidence mechanism', swarm: 'NatureSwarm', swarm2: 'NatureSwarm (second version)',
-    detect: 'Detection program', board: 'Shared board', none: 'No action', oracle: 'Oracle',
+    detect: 'Detection program', board: 'Message board', none: 'No action', oracle: 'Oracle',
     'flock (three-rule model)': 'Flock (model of three mechanisms)', 'each bird alone': 'Each bird on its own' };
 
   const designName = (m) => (m.scene === 'pandemic' && m.design === 'coordinator' ? 'State coordinator' : DESIGNS[m.design]) || m.design;

@@ -9,12 +9,13 @@
   var NS = 'http://www.w3.org/2000/svg';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // The stored labels use earlier names for the two relay settings of NatureSwarm; every text is shown with the
-  // paper's current names: relay between neighbours, and relay through the whole radio network.
+  // The stored labels use earlier names for the two sharing settings of NatureSwarm; every text is shown with the
+  // paper's current names (v84): neighbour sharing, and network-wide sharing through the whole radio network.
   function house(t) {
     return String(t).replace(/neighbour-only \(radio range\)/g, 'between neighbours (radio range)').replace(/team-wide \(whole radio network\)/g, 'through the whole radio network')
-      .replace(/neighbour-only relay/g, 'neighbour relay').replace(/team-wide relay/g, 'whole-network relay')
-      .replace(/neighbour-only/g, 'neighbour relay').replace(/team-wide/g, 'whole-network relay');
+      .replace(/NatureSwarm, neighbour-only relay/g, 'NatureSwarm with neighbour sharing').replace(/NatureSwarm, team-wide relay/g, 'NatureSwarm with network-wide sharing')
+      .replace(/neighbour-only relay/g, 'neighbour sharing').replace(/team-wide relay/g, 'network-wide sharing')
+      .replace(/neighbour-only/g, 'neighbour sharing').replace(/team-wide/g, 'network-wide sharing');
   }
   function el(tag, attrs, text) {
     var e = document.createElement(tag);
@@ -43,8 +44,8 @@
   /* ------------------------------------------------------------------ 1. a population of organizations */
   var COLOR = { coordinator: '#1f5fae', 'two-level': '#7aa3d8', 'ns-neighbour': '#b5367a', 'ns-team': '#dc8fb8',
                 threshold: '#1c9e6b', bee: '#b9770a', wolf: '#66797a', solitary: '#b3c0bb' };
-  var KEYNAME = [['coordinator', 'Coordinator'], ['two-level', 'Two-level coordinator'], ['ns-neighbour', 'NatureSwarm, neighbour relay'],
-                 ['ns-team', 'NatureSwarm, whole-network relay'], ['threshold', 'Response-threshold drones'], ['bee', 'Bee design'],
+  var KEYNAME = [['coordinator', 'Central coordinator'], ['two-level', 'Two-level coordinator'], ['ns-neighbour', 'NatureSwarm, neighbour sharing'],
+                 ['ns-team', 'NatureSwarm, network-wide sharing'], ['threshold', 'Response-threshold drones'], ['bee', 'Bee design'],
                  ['wolf', 'Wolf-pack pairs'], ['solitary', 'Solitary drones']];
   function colourKey(p) { return p.family === 'mosaic' ? p.kind : p.family; }
   function chipText(p) {
@@ -58,7 +59,7 @@
       var t = [g.thr_local ? 'local' : null, g.thr_areas ? 'per area' : null, g.thr_adaptive ? 'adaptive' : null].filter(Boolean);
       return ['Response threshold', t.length ? t.join(', ') : 'plain'];
     }
-    return ['NatureSwarm', (g.mos_relay === 'contact' ? 'neighbour relay' : 'whole-network relay') + (g.mos_fade ? ', fade ' + g.mos_fade : '')];
+    return ['NatureSwarm', (g.mos_relay === 'contact' ? 'neighbour sharing' : 'network-wide sharing') + (g.mos_fade ? ', fade ' + g.mos_fade : '')];
   }
   var GENE = {}; D.genes.forEach(function (g) { GENE[g.key] = g; });
   function geneValue(k, v) {
@@ -219,11 +220,15 @@
       summary.appendChild(left);
       var txt = el('div', { class: 'evo-sum-text' });
       txt.appendChild(el('p', null, 'Designs with a coordinator: ' + pct(L.share.coordinator[0]) + ' of the population at the start, ' + pct(L.share.coordinator[last]) + ' in generation ' + last + '. Winner: ' + L.winner.label + '.'));
-      var h = D.heldout.filter(function (o) { return o.regime === L.regime && o.model === L.model; })[0];
+      // held-out results that paper v84 reports (Supplementary Note 28: Gemini 2.5 Flash-Lite's winners with 8 drones, 64 drones
+      // and a failing base); the stored Gemini 3.1 Flash-Lite replication is not reported in v84 and is not shown
+      var h = D.heldout.filter(function (o) { return o.regime === L.regime && o.model === L.model && o.model === 'Gemini 2.5 Flash-Lite'; })[0];
       txt.appendChild(el('p', { class: 'evo-held' }, h
         ? 'On new worlds the winners rescued ' + h.gain.toFixed(1) + ' points more than the coordinator (95% CI ' + String(h.lo.toFixed(1)).replace('-', '\u2212') + ' to ' + h.hi.toFixed(1) + ')' +
           (h.lo < 0 ? ', a lead not clearly different from zero.' : '.')
-        : (L.model === 'Gemini 4 Argon' ? 'Both populations run by the frontier model kept the coordinator.' : 'The same setting run by the frontier model kept the coordinator; choose a Gemini 4 Argon population to see it.')));
+        : (L.model === 'Gemini 4 Argon' ? 'Both populations run by the frontier model kept the coordinator.'
+          : L.model === 'Gemini 3.1 Flash-Lite' ? 'Like every population run by a smaller model, this one ended with a decentralized winner.'
+          : 'The same setting run by the frontier model kept the coordinator; choose a Gemini 4 Argon population to see it.')));
       // the note on this population's world and training goes into the section's "Details" where the page has one
       var note = L.note + ' Each design ran on ' + L.generations[0].seeds.length + ' training world' + (L.generations[0].seeds.length > 1 ? 's' : '') + ' per generation, drawn anew each time.';
       var noteHost = document.getElementById('evo-note');

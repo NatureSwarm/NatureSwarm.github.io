@@ -72,7 +72,7 @@
   <div class="hero-inner">
     <p class="eyebrow"><span class="dot"></span>Manuscript in preparation</p>
     <h1>NatureSwarm: nature‑inspired coordination for LLM multi‑agent systems</h1>
-    <p class="lede">Honeybees, ants and birds coordinate with no one in charge. We test their mechanisms against a central coordinator in LLM multi-agent systems of up to 1,024 agents.</p>
+    <p class="lede">Honeybees, ants and birds coordinate with no one in charge. We test their mechanisms against a central coordinator in LLM multi-agent systems of up to 1,024 agents. NatureSwarm, an adaptive organization, adopts them by task and follows a coordinator only while it serves the team promptly.</p>
     <p class="hero-cta">
       <a class="btn primary" href="#lab">Try the lab<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 4v11M5 11l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="btn outline" href="viewer.html">Open the Explorer<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -93,17 +93,19 @@
 
 <!-- ============================================================ results at a glance
      Four tiles: a small drawing of stored values (js/charts.js, data/results.js), one number of the paper, a few words.
-     Numbers: abstract and Results of paper_nmi/sections/main_text.tex. -->
+     Numbers: abstract and Results of paper_nmi/sections/main_text.tex (v84). The real-time drawing is Fig. 6d (Argon's
+     coordinator by size, Argon's NatureSwarm at 32 and 64 drones); its number is the lead over 20 world instances. The
+     epidemic drawing is Fig. 2h (the variant's infections averted, mean of the two models, Supplementary Note 34). -->
 <section class="glance" id="glance" aria-labelledby="glance-h">
   <div class="wrap">
     <h2 class="vh" id="glance-h">Results at a glance</h2>
     <div class="g-row">
       <a class="g-tile" href="#f-scale"><span class="g-viz" data-g="scale" aria-hidden="true"></span><b>41% <i>against</i> 79%</b><span>victims rescued with 128 drones</span></a>
-      <a class="g-tile" href="#f-robust"><span class="g-viz" data-g="time" aria-hidden="true"></span><b>+25.0 points</b><span>NatureSwarm when model calls take time</span></a>
+      <a class="g-tile" href="#f-robust"><span class="g-viz" data-g="time" aria-hidden="true"></span><b>+18.9 points</b><span>NatureSwarm in real time, over a frontier model’s coordinator</span></a>
       <a class="g-tile" href="#f-frontier"><span class="g-viz" data-g="cost" aria-hidden="true"></span><b>US$1.94 <i>against</i> US$7.04</b><span>an episode with 1,024 drones</span></a>
-      <a class="g-tile" href="#f-pandemic"><span class="g-viz" data-g="epidemic" aria-hidden="true"></span><b>+34.9 points</b><span>infections averted in an epidemic response</span></a>
+      <a class="g-tile" href="#f-pandemic"><span class="g-viz" data-g="epidemic" aria-hidden="true"></span><b>+43.8 points</b><span>of a new variant’s infections averted in an epidemic response</span></a>
     </div>
-    <p class="g-key"><span><i style="background:#1f5fae"></i>coordinator</span><span><i style="background:#b5367a"></i>NatureSwarm</span><span><i style="background:#1c9e6b"></i>response-threshold drones</span></p>
+    <p class="g-key"><span><i style="background:#1f5fae"></i>central coordinator</span><span><i style="background:#b5367a"></i>NatureSwarm</span><span><i style="background:#1c9e6b"></i>response-threshold drones</span></p>
   </div>
 </section>
 
@@ -113,7 +115,7 @@
     <div class="q-head">
       <p class="label">The question</p>
       <h2>When do nature's mechanisms outperform a central coordinator?</h2>
-      <p class="sub">A coordinator reads every report and gives every order. Its work grows with the team.</p>
+      <p class="sub">A central coordinator reads every report and gives every order. Its work grows with the team.</p>
     </div>
     <!-- drawn by js/charts.js from data/results.js (tokens: Fig. 3d of the manuscript) -->
     <figure class="loadpic" id="loadpic" aria-label="Prompt tokens of one call, for a coordinator and for one response-threshold drone, with 8, 32 and 128 drones"></figure>
@@ -173,15 +175,17 @@
       </div>
 
       <div class="duel-pandemic" id="duel-pandemic" hidden>
-        <a class="pan-pic" href="viewer.html?env=pandemic"><img loading="lazy" src="media/home/pandemic.jpg" alt="Recorded PandemicEnv episode: counties around Dallas with infections, testing teams and alerts" width="960" height="600"></a>
+        <a class="pan-pic" href="viewer.html?env=pandemic"><img loading="lazy" src="media/home/pandemic.jpg" alt="Recorded PandemicEnv episode of an earlier version of NatureSwarm: counties around Dallas with infections, testing teams and alerts" width="960" height="600"></a>
         <div class="pan-text">
           <h4>County health departments against a new variant</h4>
-          <dl class="pan-stats">
-            <div><dt>of the variant's infections averted by NatureSwarm</dt><dd>45% to 82%</dd></div>
-            <div><dt>over the state coordinators</dt><dd>+34.9 points</dd></div>
+          <!-- v84 Results, "Counties outperform state coordinators in an epidemic"; Supplementary Notes 28 and 32 (50% to 94%; CI 35.0 to 52.5) -->
+          <dl class="pan-stats three">
+            <div><dt>of the variant's infections averted by NatureSwarm</dt><dd>50% to 94%</dd></div>
+            <div><dt>more of the variant than state coordinators</dt><dd>+43.8 points</dd></div>
+            <div><dt>more of all infections</dt><dd>+17.4 points</dd></div>
           </dl>
-          <p class="refs"><a class="btn primary" href="viewer.html?env=pandemic">Play the PandemicEnv episodes<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <button type="button" class="figref" data-full="media/paper/sfig29.png" data-alt="Supplementary Fig. 29 of the manuscript: PandemicEnv">Supplementary Fig. 29</button></p>
-          <details class="more"><summary>Details</summary><p>A variant 1.8 times as transmissible as the resident strain spreads along commuting links around Dallas, in 16 to 1,024 counties, for 90 simulated days. Each county health department places its testing teams and raises local alerts; the state health department is the coordinator. Two smaller models ran both designs (CI of the lead: 22.4 to 50.3).</p></details>
+          <p class="refs"><a class="btn primary" href="viewer.html?env=pandemic">Play the PandemicEnv episodes<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <button type="button" class="figref" data-full="media/paper/fig2.png" data-alt="Fig. 2 of the manuscript: how NatureSwarm works, and how it did in RescueEnv and PandemicEnv">Fig. 2g,h</button></p>
+          <details class="more"><summary>Details</summary><p>A variant 1.8 times as transmissible as the resident strain spreads along commuting links around Dallas, in 16 to 1,024 counties, for 90 simulated days. Each county health department places its testing teams. Under NatureSwarm, a county that finds the variant calls its two strongest commuting partners, and counties without a finding raise general alerts by response thresholds that follow the shared budget. The state health department is the central coordinator. Two smaller models ran both designs on seeds used for nothing before (95% CI of the lead on the variant: 35.0 to 52.5). The recordings and the picture show earlier versions of NatureSwarm without general alerts.</p></details>
         </div>
       </div>
       <noscript><p class="duel-wait">The lab needs JavaScript. The recordings are also in the <a href="viewer.html">Explorer</a>.</p></noscript>
@@ -192,33 +196,35 @@
       <header class="panel-head">
         <div>
           <p class="kicker"><b>2</b>Span of control</p>
-          <h3 id="law-h">At what team size does a coordinator fall behind?</h3>
-          <p class="panel-sub">Its lead falls by a fixed amount each time the team doubles.</p>
+          <h3 id="law-h">At what team size does a central coordinator fall behind?</h3>
+          <p class="panel-sub">The share of victims it rescues falls by a fixed amount each time the team doubles.</p>
         </div>
       </header>
+      <!-- v84 equation (1) and Methods M5; S8, beta and N* from the Supplementary Note 11 table; points from the stored runs of Fig. 4e,f -->
       <div class="law-grid">
         <div class="law-main">
           <fieldset class="pick chip-pick" id="law-models"><legend class="vh">Model that runs the coordinator</legend></fieldset>
-          <div class="law-plot" id="law-plot" role="img" aria-label="Coordinator advantage against team size: the law's line, the observed points and the span of control"></div>
+          <div class="law-plot" id="law-plot" role="img" aria-label="Victims rescued by the coordinator against team size: the law's line, the observed points, the response-threshold drones and the span of control"></div>
           <label class="law-slider" for="law-n"><span>Team size <b id="law-n-out">64 drones</b></span>
             <input type="range" id="law-n" min="3" max="10" step="0.05" value="6" aria-describedby="law-at">
           </label>
           <ul class="law-key" aria-hidden="true">
-            <li><i class="k-line"></i>law, fitted</li><li><i class="k-dash"></i>law, projected</li><li><i class="k-dot"></i>observed</li><li><i class="k-star"></i>N*</li>
+            <li><i class="k-line"></i>law, fitted</li><li><i class="k-dash"></i>law, predicted</li><li><i class="k-dot"></i>observed</li><li><i class="k-ring"></i>run after the law was written</li><li><i class="k-rt"></i><span id="law-rt-key">its response-threshold drones, T</span></li><li><i class="k-star"></i>N*</li>
           </ul>
         </div>
         <aside class="law-read" id="law-read">
           <dl class="law-params">
-            <div><dt>Lead with eight drones</dt><dd id="law-d8"></dd></div>
-            <div><dt>Lost per doubling</dt><dd id="law-beta"></dd></div>
-            <div><dt>Span of control N*</dt><dd id="law-nstar"></dd></div>
+            <div><dt>Rescued with eight drones, S<sub>8</sub></dt><dd id="law-s8"></dd></div>
+            <div><dt>Lost per doubling, β</dt><dd id="law-beta"></dd></div>
+            <div><dt>Its response-threshold drones, T</dt><dd id="law-t"></dd></div>
+            <div><dt>Span of control, N*</dt><dd id="law-nstar"></dd></div>
           </dl>
           <p class="law-at" id="law-at" aria-live="polite"></p>
-          <p class="refs"><button type="button" class="figref" data-full="media/paper/fig4.png" data-alt="Fig. 4 of the manuscript">Fig. 4e,f</button></p>
+          <p class="refs"><button type="button" class="figref" data-full="media/paper/fig4.png" data-alt="Fig. 4 of the manuscript: deciding for the whole team drove the decline, and a law estimated its pace">Fig. 4e,f</button></p>
           <details class="more"><summary>Details</summary>
-            <p class="law-eq" aria-label="D of N equals D 8 minus beta times the base-2 logarithm of N over 8. N star equals 8 times 2 to the power of D 8 over beta.">D(N) = D<sub>8</sub> − β · log<sub>2</sub>(N / 8), &nbsp; N* = 8 · 2<sup>D<sub>8</sub> / β</sup></p>
+            <p class="law-eq" aria-label="S of N equals S 8 minus beta times the base-2 logarithm of N over 8. N star equals 8 times 2 to the power of S 8 minus T, over beta.">S(N) = S<sub>8</sub> − β · log<sub>2</sub>(N / 8), &nbsp; N* = 8 · 2<sup>(S<sub>8</sub> − T) / β</sup></p>
             <p id="law-note"></p>
-            <p>Advantage over the best of three decentralized designs, in percentage points of victims rescued. Fitted on 8 to 32 drones. The law was written after most experiments, and simpler forms predicted about as well.</p>
+            <p>S is the share of victims the central coordinator rescues with N drones, fitted on 8, 16 and 32 drones. T is the mean score of response-threshold drones run by the same model, reported for the three smaller models; the span of control N* is the team size at which the coordinator falls to it. S<sub>8</sub>, β and N* are those of Supplementary Note 11. We formulated the law after most experiments had been run; of 15 other forms fitted the same way, the best was 0.6 points more accurate on the 17 larger teams.</p>
             <div id="law-table"><div class="ct-table"></div></div>
           </details>
         </aside>
@@ -276,7 +282,7 @@
     <div class="head reveal">
       <p class="label">Design</p>
       <h2>How NatureSwarm works</h2>
-      <p class="sub">Three mechanisms from nature, and a switch away from a coordinator that serves late.</p>
+      <p class="sub">An adaptive organization: mechanisms from nature, set once for each task, and agents that keep deciding from what they currently know.</p>
     </div>
 
     <div class="how reveal">
@@ -360,15 +366,16 @@
     </div>
 
     <div class="method-foot reveal">
-      <p>Compared with a coordinator and eight single-mechanism designs.
-        <button type="button" class="figref" data-full="media/paper/fig1.png" data-alt="Fig. 1 of the manuscript: the natural collectives, the eleven designs and the three test beds">Fig. 1</button>
-        <button type="button" class="figref" data-full="media/paper/fig2.png" data-alt="Fig. 2 of the manuscript: how NatureSwarm works">Fig. 2</button></p>
+      <p>Compared with twelve designs: a central coordinator, a message board, agents that broadcast every message, agents that share nothing and eight designs that each use one mechanism of nature.
+        <button type="button" class="figref" data-full="media/paper/fig1.png" data-alt="Fig. 1 of the manuscript: natural collectives, the twelve designs, the three test settings and NatureSwarm">Fig. 1</button>
+        <button type="button" class="figref" data-full="media/paper/fig2.png" data-alt="Fig. 2 of the manuscript: how NatureSwarm works, and how it did in RescueEnv and PandemicEnv">Fig. 2</button></p>
       <details class="more"><summary>Details</summary>
-        <p><b>The record.</b> Every drone keeps its own record of the team's reports: a map of searched areas, the sites where victims were seen (who saw them, and when) and what each drone is doing. It merges the record with those of drones within radio range. Reports of other drones fade after 10 time steps. An earlier setting, NatureSwarm, whole-network relay, passes records through the whole radio network.</p>
-        <p><b>The switch.</b> In NatureSwarm with a coordinator the team starts under a coordinator. Drones decide for themselves once nine idle drones await orders, half of a reply's orders cannot be used or the base stays silent for six time steps. Honeybee foragers that wait too long to unload make a similar switch.</p>
-        <p><b>The designs.</b> The coordinator is one agent, run by the same model as the others, that reads every report and gives every idle agent its order. Eight designs each use one mechanism of social insects, bird flocks, fish schools, wolf packs, slime moulds or fireflies. In response-threshold drones, a drone takes a task once its posted need passes the drone's own threshold.</p>
-        <p><b>The test beds.</b> NatureEnv: 24 missions in four families (nest-site selection, foraging, competition, migration). RescueEnv: drones search a 35 by 35 grid around a base, and teams grow by districts of eight drones. PandemicEnv: US counties in a COVID-19 wave, one day per time step, built from published models.</p>
-        <p><b>The clips.</b> Ants and bees: NatureEnv missions trail-static and nest-k7-static with 24 agents, each played by its design's model-free policy. Birds: an illustration of flocking with the standard model of collective motion; it is not a design of the paper.</p>
+        <p><b>The organization.</b> NatureSwarm's mechanisms are set once for each task: on development worlds we chose those that serve the task and fixed them before testing. In drone rescue, each drone keeps a record of the areas already searched and passes it only to its neighbours; in an epidemic, counties take up alerts by response thresholds; in NatureEnv, agents pool reports at a roost. While it runs, NatureSwarm follows no plan made in advance: every agent keeps deciding from what it currently knows, so the organization adapts as conditions change. Its mechanisms feed back on these decisions: old reports fade, thresholds follow a shared budget and, where a coordinator is available, agents follow it only while it serves them promptly.</p>
+        <p><b>The record.</b> Every drone keeps its own record of the team's reports: a map of searched areas, the sites where victims were seen (who saw them, and when) and what each drone is doing. It merges the record with those of drones within radio range. Reports of other drones fade after 10 time steps. The missions with a disruption ran an earlier setting, NatureSwarm with network-wide sharing, which passes records through the whole radio network.</p>
+        <p><b>The switch.</b> In NatureSwarm with a coordinator the team starts under a central coordinator. Drones decide for themselves once nine idle drones await orders, half of a reply's orders cannot be used or the base stays silent for six time steps. Honeybee foragers that wait too long to unload make a similar switch.</p>
+        <p><b>The designs.</b> The central coordinator is one agent, run by the same model as the others, that reads every report and gives every idle agent its order. On a message board, every agent posts a short message on what it is doing and what it sees, reads every post and decides only for itself. Eight designs each use one mechanism of social insects, bird flocks, fish schools, wolf packs, slime moulds or fireflies. In response-threshold drones, a drone takes a task once its posted need passes the drone's own threshold.</p>
+        <p><b>The test beds.</b> NatureEnv: 24 missions in four families (nest-site selection, foraging, competition, migration). RescueEnv: drones search a 35 by 35 grid around a base, and teams grow by districts of eight drones. PandemicEnv: US counties in a COVID-19 wave, one day per time step, built from published models; a second task follows patient transfers between hospitals during a surge.</p>
+        <p><b>The clips.</b> Ants and bees: the NatureEnv missions trail-static and nest-k7-static, recorded with 24 agents for this page (the paper's missions have 8 to 10 agents), each played by its design's model-free policy. Birds: an illustration of flocking with the standard model of collective motion; it is not a design of the paper.</p>
       </details>
     </div>
   </div>
@@ -392,65 +399,76 @@
 
     <h3 class="rowhead reveal"><span>If you build LLM multi-agent systems</span></h3>
     <div class="builders reveal">
-      <article class="b-tile"><p class="when">When teams grow</p><p class="num">−10.0 points</p><p>per doubling: smaller models' coordinators against response-threshold drones</p><p class="refs"><button type="button" class="figref" data-full="media/paper/fig3.png" data-alt="Fig. 3 of the manuscript">Fig. 3e,f</button></p></article>
-      <article class="b-tile"><p class="when">When links fail</p><p class="num">+24.1 points</p><p>for NatureSwarm, whole-network relay, over the coordinator under radio loss</p><p class="refs"><button type="button" class="figref" data-full="media/paper/fig6.png" data-alt="Fig. 6 of the manuscript">Fig. 6a</button></p></article>
-      <article class="b-tile"><p class="when">When calls take time</p><p class="num">over a third</p><p>of drones' time spent waiting for a coordinator's orders, over slow, lossy links</p><p class="refs"><button type="button" class="figref" data-full="media/paper/fig6.png" data-alt="Fig. 6 of the manuscript">Fig. 6c</button></p></article>
-      <article class="b-tile"><p class="when">When cost matters</p><p class="num">US$1.94 <i>against</i> US$7.04</p><p>an episode with 1,024 drones, smaller model against frontier</p><p class="refs"><button type="button" class="figref" data-full="media/paper/fig2.png" data-alt="Fig. 2 of the manuscript">Fig. 2f</button></p></article>
+      <article class="b-tile"><p class="when">When teams grow</p><p class="num">−10.0 points</p><p>per doubling: smaller models' coordinators against response-threshold drones</p><p class="refs"><button type="button" class="figref" data-full="media/paper/fig3.png" data-alt="Fig. 3 of the manuscript: smaller models’ central coordinators fell behind as teams grew">Fig. 3e,f</button></p></article>
+      <article class="b-tile"><p class="when">When links fail</p><p class="num">+24.1 points</p><p>for NatureSwarm with network-wide sharing, over the central coordinator under radio loss</p><p class="refs"><button type="button" class="figref" data-full="media/paper/fig6.png" data-alt="Fig. 6 of the manuscript: NatureSwarm held up under disruptions and when calls took time">Fig. 6a</button></p></article>
+      <article class="b-tile"><p class="when">When calls take time</p><p class="num">over a third</p><p>of drones' time spent waiting for a coordinator's orders, over slow, lossy links</p><p class="refs"><button type="button" class="figref" data-full="media/paper/fig6.png" data-alt="Fig. 6 of the manuscript: NatureSwarm held up under disruptions and when calls took time">Fig. 6c</button></p></article>
+      <article class="b-tile"><p class="when">When cost matters</p><p class="num">US$1.94 <i>against</i> US$7.04</p><p>an episode with 1,024 drones, smaller model against frontier</p><p class="refs"><button type="button" class="figref" data-full="media/paper/fig2.png" data-alt="Fig. 2 of the manuscript: how NatureSwarm works, and how it did in RescueEnv and PandemicEnv">Fig. 2f</button></p></article>
     </div>
-    <p class="counter reveal"><b>Where the coordinator stays ahead:</b> small teams with reliable links, and a frontier model's coordinator while the world waits. <button type="button" class="figref" data-full="media/paper/fig3.png" data-alt="Fig. 3 of the manuscript">Fig. 3a,f</button></p>
+    <p class="counter reveal"><b>Where the central coordinator stays ahead:</b> small teams with reliable links, and a frontier model's coordinator while the world waits. <button type="button" class="figref" data-full="media/paper/fig3.png" data-alt="Fig. 3 of the manuscript: smaller models’ central coordinators fell behind as teams grew">Fig. 3a,f</button></p>
     <p class="outlook reveal"><b>Outlook, not a result</b><span>science and coding systems of thousands of agents</span><span>robot swarms</span><span>managers and collectives combined</span></p>
   </div>
 </section>
 
-<!-- ============================================================ findings: eight cards (big number, statement, chart, details)
-     Numbers: Results of paper_nmi/sections/main_text.tex; charts: data/results.js -->
+<!-- ============================================================ findings: ten cards (big number, statement, chart, details)
+     Numbers: Results of paper_nmi/sections/main_text.tex (v84), with confidence intervals from the Supplementary Notes;
+     charts: data/results.js -->
 <section id="findings" class="band sage">
   <div class="wrap">
     <div class="head reveal">
       <p class="label">Findings</p>
-      <h2>A coordinator works well in small teams with reliable links</h2>
-      <p class="sub">Nature's mechanisms do better once a team outgrows what one reply can assign, replies come late or the coordinator fails.</p>
+      <h2>A central coordinator works well in small teams with reliable links</h2>
+      <p class="sub">Nature's mechanisms do better once a team outgrows what one reply can assign, replies come late or the coordinator cannot be reached.</p>
     </div>
     <div class="fgrid">
       <article class="fcard reveal" id="f-small">
         <header class="f-head"><span class="f-num">01</span><p class="f-big">74.9<i>NatureEnv score of 100</i></p><h3>Coordinators lead small, reliable teams, and NatureSwarm matches them.</h3></header>
         <div class="chart-card" id="chart-natureenv"></div>
-        <div class="f-foot"><details class="more"><summary>Details</summary><p>Across NatureEnv's 24 missions, teams with a coordinator scored highest with each of the eight models, 9.8 points above the runner-up, the bee design. On new seeds NatureSwarm, whole-network relay, scored 4.0 points above the coordinator (CI −0.5 to 10.7).</p><div class="more-data"></div></details><span class="f-src"></span></div>
+        <div class="f-foot"><details class="more"><summary>Details</summary><p>Across NatureEnv's 24 missions, teams with a central coordinator scored highest with each of the eight models, 9.8 points above the runner-up, the bee design. On new seeds NatureSwarm with network-wide sharing scored 4.0 points above the coordinator (CI −0.5 to 10.7), and a message board that every agent reads did as well as the coordinator. In RescueEnv's teams of eight the coordinator and NatureSwarm were level.</p><div class="more-data"></div></details><span class="f-src"></span></div>
       </article>
       <article class="fcard reveal" id="f-scale">
-        <header class="f-head"><span class="f-num">02</span><p class="f-big">41% <em>against</em> 79%<i>victims rescued, 128 drones</i></p><h3>Smaller models' coordinators fall behind as teams grow.</h3></header>
+        <header class="f-head"><span class="f-num">02</span><p class="f-big">41% <em>against</em> 79%<i>victims rescued, 128 drones</i></p><h3>Smaller models' central coordinators fall behind as teams grow.</h3></header>
         <div class="chart-card" id="chart-scaling"></div>
-        <div class="f-foot"><details class="more"><summary>Details</summary><p>The gap to response-threshold drones widened by 10.0 points with each doubling of team size (CI 8.3 to 11.6), in all 18 combinations of model, world and seed. With 128 drones: coordinators 41.3%, response-threshold drones 79.2%, NatureSwarm 78.9%.</p><div class="more-data"></div></details><span class="f-src"></span></div>
+        <div class="f-foot"><details class="more"><summary>Details</summary><p>The gap to response-threshold drones widened by 10.0 points with each doubling of team size (CI 8.3 to 11.6), in all 18 combinations of model, world and seed. With 128 drones, coordinators rescued 41.3% and response-threshold drones 79.2%; NatureSwarm in its default setting rescued 81.6% with the two Gemini models and 72.9% with gpt-oss 20B, whose coordinator rescued 15.0%. Coordinators for each district, which keep every span at eight drones, matched response-threshold drones with 128 drones where the work split into districts known in advance, and fell behind NatureSwarm where the work of one district spilled into another. A two-level coordinator rescued fewer victims than response-threshold drones with every smaller model from 16 drones on.</p><div class="more-data"></div></details><span class="f-src"></span></div>
       </article>
       <article class="fcard reveal" id="f-why">
-        <header class="f-head"><span class="f-num">03</span><p class="f-big">3.7 <em>against</em> 10.0<i>points lost per doubling</i></p><h3>Give the coordinator each drone's own options and most of the decline goes.</h3></header>
+        <header class="f-head"><span class="f-num">03</span><p class="f-big">47% <em>against</em> 9%<i>of the decline removed: own-district options, a decision every time step</i></p><h3>Deciding for the whole team in one reply drives the decline.</h3></header>
         <div class="chart-card" id="chart-prompt"></div>
-        <div class="f-foot"><details class="more"><summary>Details</summary><p>A matched control gave the coordinator each drone's own district options and a decision at every time step. Padding an eight-drone coordinator's prompt to the lengths of larger teams cost about a sixth to a fifth as much per doubling. A coordinator shown a short program's assignments lost 0.1 points per doubling.</p><div class="more-data"></div></details><span class="f-src"></span></div>
+        <div class="f-foot"><details class="more"><summary>Details</summary><p>Giving the central coordinator only each drone's own district options removed 47% of the decline, whereas letting it decide at every time step instead of every second one removed 9% (Fig. 4a). Padding eight-drone prompts to the lengths of larger teams caused only a sixth to a fifth of the loss per doubling, and matching the coordinator to the drones' prompt-token budget or number of calls did not stop the decline. For Gemini 3.1 Flash-Lite's coordinator, duplicate orders, which send drones to a site that already has enough, rose from 12% of site orders with eight drones to 51% with 128. A greedy planner without a language model removed the decline, but like the coordinator it needs every report in one place and lost 32.2 points under radio loss.</p><div class="more-data"></div></details><span class="f-src"></span></div>
+      </article>
+      <article class="fcard reveal" id="f-board">
+        <header class="f-head"><span class="f-num">04</span><p class="f-big">68.1% <em>against</em> 81.6%<i>victims rescued, 128 drones: message board, NatureSwarm</i></p><h3>A message board that every agent reads falls further behind NatureSwarm as teams grow.</h3></header>
+        <div class="chart-card" id="chart-board"></div>
+        <div class="f-foot"><details class="more"><summary>Details</summary><p>On a message board, as in the shared message pools of LLM multi-agent systems, each drone posts a short message on what it is doing and what it sees, reads every post and decides only for itself. From 8 to 128 drones the board's rescues fell by 2.6 points per doubling, against 8.4 for the central coordinator and 0.6 for NatureSwarm. Its drones chased sites that others posted, 28% of them in other districts, and by the end had searched 76% of the area, against 92% under NatureSwarm. With 1,024 drones each call read 47,618 tokens of posts, and the board rescued 70.8% against 81.4% at 19 times the price of an episode (Fig. 2f). Run by Argon with 32 to 128 drones, the board rescued 11.3 points fewer than Argon's NatureSwarm and 15.6 fewer than its central coordinator. In the four 8-drone missions with and without a disruption it trailed NatureSwarm by 4.2 to 10.1 points, and in PandemicEnv it averted 15.5% of the variant's infections with 256 counties, against 87.6% for NatureSwarm (Fig. 2h).</p><div class="more-data"></div></details><span class="f-src"></span></div>
       </article>
       <article class="fcard reveal" id="f-frontier">
-        <header class="f-head"><span class="f-num">04</span><p class="f-big">+4.3 points<i>over NatureSwarm, 32 to 128 drones</i></p><h3>A frontier model's coordinator keeps its lead while the world waits.</h3></header>
+        <header class="f-head"><span class="f-num">05</span><p class="f-big">+4.3 points<i>over NatureSwarm, 32 to 128 drones</i></p><h3>A frontier model's coordinator keeps its lead while the world waits.</h3></header>
         <div class="chart-card" id="chart-frontier"></div>
-        <div class="f-foot"><details class="more"><summary>Details</summary><p>Gemini 4 Argon, same model on both sides (CI 1.1 to 6.7). With 1,024 drones in the complex world its coordinator rescued 73.3% of victims and Gemini 2.5 Flash-Lite's NatureSwarm 69.7%. List price of an episode with 1,024 drones: US$7.04 against US$1.94, the mean of both worlds.</p><div class="more-data"></div></details><span class="f-src"></span></div>
+        <div class="f-foot"><details class="more"><summary>Details</summary><p>Gemini 4 Argon, same model on both sides (CI 1.1 to 6.7); its central coordinator stayed nearly level up to 1,024 drones. With 1,024 drones in the complex world it rescued 73.3% of victims and Gemini 2.5 Flash-Lite's NatureSwarm 69.7%. List price of an episode with 1,024 drones: US$7.04 against US$1.94, the mean of both worlds. Organized well, a much smaller model nearly matched the frontier model's coordinator.</p><div class="more-data"></div></details><span class="f-src"></span></div>
       </article>
       <article class="fcard reveal" id="f-pandemic">
-        <header class="f-head"><span class="f-num">05</span><p class="f-big">+34.9 points<i>of the variant's infections averted</i></p><h3>In an epidemic response, NatureSwarm leads state coordinators at every size.</h3></header>
+        <header class="f-head"><span class="f-num">06</span><p class="f-big">+43.8 points<i>of the variant's infections averted, over state coordinators</i></p><h3>In an epidemic response, NatureSwarm leads state coordinators at every size.</h3></header>
         <div class="chart-card" id="chart-pandemic"></div>
-        <div class="f-foot"><details class="more"><summary>Details</summary><p>A registered study with 16 to 1,024 counties around Dallas and two smaller models (CI 22.4 to 50.3). NatureSwarm averted 45% to 82% of the variant's infections; much of its lead comes from its mechanism for raising alerts. It led a detection program without a language model by 6.7 points (CI 4.6 to 9.5), a lead from regions of 16 and 32 counties. On all infections, a secondary outcome, the coordinators averted more.</p><div class="more-data"></div></details><span class="f-src"></span></div>
+        <div class="f-foot"><details class="more"><summary>Details</summary><p>A registered study with 16 to 1,024 counties around Dallas, two smaller models and seeds used for nothing before (CI 35.0 to 52.5). A county that finds the variant calls its two strongest commuting partners, and counties without a finding raise general alerts by response thresholds that follow the shared budget. NatureSwarm averted 50% to 94% of the variant's infections and 40% to 52% of all infections, 17.4 points more of all infections than the state coordinators (CI 14.8 to 19.4). It averted 11.9 points more of the variant than a detection program without a language model or general alerts (CI 9.9 to 14.2), and with 1,024 counties it came within 3 points of an oracle that sees where the variant is. Given the same general alerts, state coordinators still averted 39.3 points less of the variant, because they spent most of the budget in the first month on counties without the variant. An automated search over 104 combinations of the mechanisms on the development region chose the same general alerts. In a second task, patient transfers between hospitals during a surge, smaller models' transfer centres also fell behind NatureSwarm hospitals as networks grew.</p><div class="more-data"></div></details><span class="f-src"></span></div>
       </article>
       <article class="fcard reveal" id="f-robust">
-        <header class="f-head"><span class="f-num">06</span><p class="f-big">+25.0 points<i>over the coordinator, in real time</i></p><h3>NatureSwarm holds up under disruptions and when calls take time.</h3></header>
+        <header class="f-head"><span class="f-num">07</span><p class="f-big">+18.9 points<i>over Argon's central coordinator, in real time</i></p><h3>NatureSwarm holds up under disruptions and when calls take time.</h3></header>
         <div class="chart-card" id="chart-robust"></div>
-        <div class="f-foot"><details class="more"><summary>Details</summary><p>Real time: NatureSwarm run by Argon against Argon's coordinator, 32 and 64 drones (CI 15.3 to 34.7). Disruptions: averaged over four models, NatureSwarm, whole-network relay, outperformed the coordinator in all five missions, by 24.1 points under radio loss (CI 14.8 to 32.4). With a silent base the smaller models' coordinators lost 17.8 points and no other design more than 4.4.</p><div class="more-data"></div></details><span class="f-src"></span></div>
+        <div class="f-foot"><details class="more"><summary>Details</summary><p>Real time: NatureSwarm run by Argon rescued nearly every victim with 32 and 64 drones, 18.9 points more than Argon's coordinator over 20 world instances (CI 13.4 to 24.3); with at most four calls at a time per team it still rescued 11.8 points more. Disruptions: averaged over four models, NatureSwarm with network-wide sharing outperformed the central coordinator in all five missions, by 24.1 points under radio loss (CI 14.8 to 32.4); in its default setting, rerun by two models on new seeds, it led by 12.2 points under radio loss and 16.7 under a silent base. With a silent base the smaller models' coordinators lost 17.8 points and no other design more than 4.4. Lying scouts misled the smaller models' coordinators, which chose the praised cavity in 94% of episodes; NatureSwarm with network-wide sharing chose it in a third of episodes, and the bee design, whose scouts rate only sites they have inspected, never did.</p><div class="more-data"></div></details><span class="f-src"></span></div>
+      </article>
+      <article class="fcard reveal" id="f-strong">
+        <header class="f-head"><span class="f-num">08</span><p class="f-big">+9.9 to +46.9<i>points over each of the strongest central designs, base silent or radio cut</i></p><h3>When links fail, NatureSwarm outperforms even the strongest central designs we built.</h3></header>
+        <div class="chart-card" id="chart-strong"></div>
+        <div class="f-foot"><details class="more"><summary>Details</summary><p>64 drones in coupled worlds, in which drones must cross districts for some victims, and in one shared area; two smaller models on 16 new world instances. The three central designs: a central coordinator that keeps or changes a greedy planner's assignments, a two-level coordinator and a coordinator that decides for each drone's own district at every time step. When the base fell silent or radio range was cut, NatureSwarm rescued more than each of them in all 12 tests, while its own rescues changed by less than half a point in the shared area. With reliable links the planner-assisted coordinator rescued slightly more. None of these central designs falls back to local decisions when its links fail.</p><div class="more-data"></div></details><span class="f-src"></span></div>
       </article>
       <article class="fcard reveal" id="f-law">
-        <header class="f-head"><span class="f-num">07</span><p class="f-big">2.8 points<i>mean error, six of seven models</i></p><h3>A law fitted on small teams estimates the coordinator's limit.</h3></header>
+        <header class="f-head"><span class="f-num">09</span><p class="f-big">3.2 points<i>mean error, six of seven models</i></p><h3>A law fitted on small teams predicts the decline.</h3></header>
         <div class="chart-card" id="chart-law"></div>
-        <div class="f-foot"><details class="more"><summary>Details</summary><p>Fitted on 8 to 32 drones, two parameters per model; the error is for 64 and 128 drones. The seventh model, gpt-oss 20B, fell behind faster than predicted. Of three tests written down beforehand, one held, one failed its main test of prediction error and one failed: Argon's coordinator still led with 1,024 drones. The best of 15 other candidate laws predicted as well. <a href="#law">Explore the law</a>.</p><div class="more-data"></div></details><span class="f-src"></span></div>
+        <div class="f-foot"><details class="more"><summary>Details</summary><p>Fitted on each model's runs with 8 to 32 drones, two parameters per model (S<sub>8</sub> and β), the law predicted the central coordinators' rescues with 64 and 128 drones within 3.2 points on average for six of seven models; the seventh, gpt-oss 20B, fell behind faster than predicted. A coordinator lost rescues faster the faster its share of orders into other districts rose with team size (correlation 0.83 across seven models), and setting each model's loss per doubling from this rise predicted all seven within 3.2 points. Four models that had never run as coordinators were predicted from 8 to 32 drones before their larger teams ran; these predictions erred by 5.01 points on average, just above the 5-point bar we had set. The projection that Argon's coordinator would fall behind by 1,024 drones failed, and the prediction that it would trail in real time held. <a href="#law">Explore the law</a>.</p><div class="more-data"></div></details><span class="f-src"></span></div>
       </article>
       <article class="fcard reveal" id="f-evolution">
-        <header class="f-head"><span class="f-num">08</span><p class="f-big">+17.4 points<i>evolved winners over the coordinator, 64 drones</i></p><h3>Evolution drops smaller models' coordinators; the frontier model's populations keep theirs.</h3></header>
+        <header class="f-head"><span class="f-num">10</span><p class="f-big">+17.4 points<i>evolved winners over the coordinator, 64 drones</i></p><h3>Evolution drops smaller models' central coordinators; the frontier model's populations keep theirs.</h3></header>
         <div class="chart-card" id="chart-evolution"></div>
-        <div class="f-foot"><details class="more"><summary>Details</summary><p>Every population run by Gemini 2.5 Flash-Lite or Gemini 3.1 Flash-Lite ended with a decentralized winner; six of the seven winners used NatureSwarm's mechanisms. On new seeds the winners outperformed the coordinator by 17.4 points with 64 drones (CI 14.2 to 21.0) and by 18.6 when the base failed (CI 11.9 to 26.1). Random search with the same budget did not clearly trail evolution (3.1 points, CI −0.8 to 7.1).</p><div class="more-data"></div></details><span class="f-src"></span></div>
+        <div class="f-foot"><details class="more"><summary>Details</summary><p>Every population run by Gemini 2.5 Flash-Lite or Gemini 3.1 Flash-Lite ended with a decentralized winner; six of the seven winners used NatureSwarm's mechanisms. On new seeds the winners outperformed the coordinator by 17.4 points with 64 drones (CI 14.2 to 21.0) and by 18.6 when the base failed (CI 11.9 to 26.1). Random search with the same budget found decentralized designs about as good (3.1 points behind evolution, CI −0.8 to 7.1). With every central design of the study in the genome, six more populations run by Gemini 2.5 Flash-Lite again ended with winners whose drones decide for themselves. In one 64-drone winner, the setting NatureSwarm uses in large teams, switching to network-wide sharing cost 16.3 points.</p><div class="more-data"></div></details><span class="f-src"></span></div>
       </article>
     </div>
   </div>
@@ -490,7 +508,7 @@
     </details>
     <div class="evo-foot reveal">
       <details class="more"><summary>Details</summary><p>Each organization is a genome: who decides, what the drones share and which parts of the chosen design are switched on. Every organization, score and gene is read from the stored runs. A mutated copy's parent is found by replaying the run's random draws, which reproduces every stored population.</p><p id="evo-note"></p></details>
-      <span class="refs"><button type="button" class="figref" data-full="media/paper/fig5.png" data-alt="Fig. 5 of the manuscript">Fig. 5c,d</button> <button type="button" class="figref" data-full="media/ed_fig1.png" data-alt="Supplementary Fig. 25 of the manuscript">Supplementary Fig. 25</button></span>
+      <span class="refs"><button type="button" class="figref" data-full="media/paper/fig5.png" data-alt="Fig. 5 of the manuscript: central coordinators duplicated orders and were dropped by evolution with smaller models">Fig. 5c,d</button> <button type="button" class="figref" data-full="media/ed_fig1.png" data-alt="Supplementary Fig. 25 of the manuscript">Supplementary Fig. 25</button></span>
     </div>
   </div>
 </section>
@@ -537,7 +555,7 @@
     <div class="video-note">
       <span>Recorded episodes of all three test beds.</span>
       <span class="video-subs" id="video-subwrap">Subtitles <span class="seg small" id="video-sub" role="group" aria-label="Subtitles"><button type="button" class="on" data-sub="en" aria-pressed="true">English</button><button type="button" data-sub="zh" aria-pressed="false" lang="zh">中文</button></span></span>
-      <details class="more"><summary>Details</summary><p>3 min 6 s, narrated in English. Every animation is a recorded episode, and every statement is one of the paper's abstract. <a class="dl" href="media/natureswarm_promo.pptx">Slides of an earlier draft (.pptx)</a></p></details>
+      <details class="more"><summary>Details</summary><p>3 min 6 s, narrated in English. Every animation is a recorded episode. The narration follows the abstract of the draft of 21 November 2026; some numbers have changed since, and the findings above give the current ones. <a class="dl" href="media/natureswarm_promo.pptx">Slides of an earlier draft (.pptx)</a></p></details>
     </div>
   </div>
 </section>
@@ -548,16 +566,21 @@
     <div class="split reveal">
       <div>
         <p class="label">Code</p>
-        <h2 class="light">Run every design without an API key</h2>
-        <p class="prose-p">NatureEnv, RescueEnv, every design and the scripts that rerun each experiment.</p>
-        <p class="row-links"><a class="btn primary" href="https://github.com/NatureSwarm/NatureSwarm" rel="noopener">Repository on GitHub</a><a class="btn outline" href="viewer.html">Open the Explorer</a></p>
+        <h2 class="light">Put NatureSwarm on your own task</h2>
+        <p class="prose-p">Describe your environment in six methods, and the library compares NatureSwarm with a central coordinator and a message board on it, then chooses NatureSwarm&rsquo;s mechanisms for it on development worlds and tests the choice on new ones. The paper&rsquo;s three test beds and every experiment are in the same repository, each mapped to a command.</p>
+        <p class="row-links"><a class="btn primary" href="https://github.com/NatureSwarm/NatureSwarm" rel="noopener">Repository on GitHub</a><a class="btn outline" href="https://github.com/NatureSwarm/NatureSwarm/blob/main/docs/use_in_your_project.md" rel="noopener">Guide for your project</a><a class="btn outline" href="viewer.html">Open the Explorer</a></p>
       </div>
       <div class="terminal">
         <div class="term-bar"><i></i><i></i><i></i><span>shell</span><button type="button" class="copy" data-copy="term-code">Copy</button></div>
-<pre id="term-code" tabindex="0"><code>git clone https://github.com/NatureSwarm/NatureSwarm
-cd NatureSwarm &amp;&amp; pip install -e .
-natureswarm experiment rescue-scaling --smoke
-natureswarm view</code></pre>
+<pre id="term-code" tabindex="0"><code>pip install git+https://github.com/NatureSwarm/NatureSwarm
+# compare organizations on a small task, no key needed
+natureswarm compare grid-rescue --seeds 0-9
+# choose NatureSwarm's mechanisms for your own task
+natureswarm adapt my_pkg.my_task:MyTask \
+    --model gemini-2.5-flash-lite \
+    --dev-seeds 0-3 --test-seeds 100-103
+# rerun an experiment of the paper offline
+natureswarm experiment rescue-scaling --smoke</code></pre>
       </div>
     </div>
   </div>

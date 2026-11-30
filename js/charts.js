@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
-  var C = { coordinator: '#1f5fae', swarm: '#b5367a', threshold: '#1c9e6b', bee: '#b9770a', grey: '#6f807c', pale: '#b7c4c0',
+  var C = { coordinator: '#1f5fae', swarm: '#b5367a', threshold: '#1c9e6b', bee: '#b9770a', grey: '#6f807c', pale: '#b7c4c0', district: '#4d4d4d', twolevel: '#6f9bd6', board: '#5e7088',
     ink: '#15302b', text: '#3f5551', muted: '#5e726e', grid: '#e6eeea', axis: '#c9d6d1', surface: '#ffffff' };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -399,11 +399,16 @@
   // a chip that opens the figure of the manuscript a chart comes from
   var FIGFILE = [[/^Fig\. ([1-6])/, function (m) { return 'media/paper/fig' + m[1] + '.png'; }],
     [/^Supplementary Fig\. 29/, function () { return 'media/paper/sfig29.png'; }], [/^Supplementary Fig\. 25/, function () { return 'media/ed_fig1.png'; }]];
+  // the v84 titles of the main figures, for the alt text of the figure a chip opens
+  var FIGTITLE = { 1: 'natural collectives, the twelve designs, the three test settings and NatureSwarm', 2: 'how NatureSwarm works, and how it did in RescueEnv and PandemicEnv',
+    3: 'smaller models’ central coordinators fell behind as teams grew', 4: 'deciding for the whole team drove the decline, and a law estimated its pace',
+    5: 'central coordinators duplicated orders and were dropped by evolution with smaller models', 6: 'NatureSwarm held up under disruptions and when calls took time' };
   function figChip(label, parent) {
     var file = null;
     FIGFILE.forEach(function (f) { var m = f[0].exec(label); if (m && !file) file = f[1](m); });
     var b = h(file ? 'button' : 'span', 'figref', label, parent);
-    if (file) { b.type = 'button'; b.setAttribute('data-full', file); b.setAttribute('data-alt', label + ' of the manuscript'); }
+    var main = /^Fig\. ([1-6])/.exec(label);
+    if (file) { b.type = 'button'; b.setAttribute('data-full', file); b.setAttribute('data-alt', main ? 'Fig. ' + main[1] + ' of the manuscript: ' + FIGTITLE[main[1]] : label + ' of the manuscript'); }
     return b;
   }
   /* A chart inside a finding card (index.html: article.fcard). The card shows the controls and the chart. What the
@@ -452,10 +457,14 @@
 
   function scalingSpec(m) {
     var argon = m.model === 'Gemini 4 Argon';
-    var series = [{ id: 'c', name: 'Coordinator', label: 'Coordinator', color: C.coordinator, marker: 'circle', width: 2.6, points: zip(m.sizes, m.coordinator) }];
+    var series = [{ id: 'c', name: 'Central coordinator', label: 'Central coordinator', color: C.coordinator, marker: 'circle', width: 2.6, points: zip(m.sizes, m.coordinator) }];
     if (m.matched) series.push({ id: 'm', name: 'Matched control', label: 'Matched control', color: C.coordinator, dash: '5 5', marker: 'circle', open: true, width: 1.8, points: zip(m.sizes, m.matched) });
+    // Fig. 3f (v84): coordinators for each district (with eight drones, one district: the coordinator itself) and the
+    // two-level coordinator, from the stored episodes the figure draws (Supplementary Notes 30 and 33)
+    if (m.district) series.push({ id: 'd', name: 'District coordinators', label: 'District\ncoordinators', color: C.district, marker: 'square', width: 1.8, points: zip(m.sizes, m.district) });
+    if (m.two_level) series.push({ id: 'l', name: 'Two-level coordinator', label: 'Two-level\ncoordinator', color: C.twolevel, dash: '2 4', marker: 'down', open: true, width: 1.8, points: zip(m.sizes, m.two_level) });
     series.push({ id: 't', name: argon ? 'Response-threshold drones of the three smaller models' : 'Response-threshold drones', label: argon ? 'Response-threshold drones\n(three smaller models)' : 'Response-threshold\ndrones', tipName: 'Response-threshold drones', color: C.threshold, marker: 'triangle', dash: argon ? '5 5' : null, points: zip(m.sizes, m.threshold) });
-    series.push({ id: 'n', name: 'NatureSwarm', label: 'NatureSwarm', color: C.swarm, marker: 'diamond', points: zip(m.natureswarm.sizes, m.natureswarm.y) });
+    series.push({ id: 'n', name: argon ? 'NatureSwarm' : 'NatureSwarm, default setting', label: 'NatureSwarm', color: C.swarm, marker: 'diamond', points: zip(m.natureswarm.sizes, m.natureswarm.y) });
     var dots = [];
     m.sizes.forEach(function (n) { (m.episodes[String(n)] || []).forEach(function (v, i) { dots.push({ x: n, y: v, jx: (i - 2.5) * 3.4, color: C.coordinator, series: 'c' }); }); });
     return { aria: 'Victims rescued against team size, ' + m.model, x: SIZE_AXIS([8, 16, 32, 64, 128], 6.6, 150), y: PCT(0, 100, [0, 25, 50, 75, 100]), series: series, dots: dots };
@@ -486,9 +495,9 @@
       var allOf = function (part) { return part.rows.filter(function (r) { return r.key === 'all' || r.key === '24 standard missions'; })[0].scores; };
       var views0 = [
         { part: NE.main, title: 'NatureEnv score by mission family', sub: 'Six designs, eight language models; score from 0 to 100.',
-          note: 'All 24 missions: the coordinator scored ' + num(allOf(NE.main).hierarchy, 1) + ' and the runner-up, the bee design, ' + num(allOf(NE.main).bee, 1) + '.' },
+          note: 'All 24 missions: the central coordinator scored ' + num(allOf(NE.main).hierarchy, 1) + ' and the runner-up, the bee design, ' + num(allOf(NE.main).bee, 1) + '.' },
         { part: NE.held_out, title: 'NatureEnv score on new seeds', sub: 'Two models not used in development; at the right, two missions with a disruption.',
-          note: 'All 24 missions: NatureSwarm, whole-network relay, scored ' + num(allOf(NE.held_out)['roost-v3'], 1) + ' and the coordinator ' + num(allOf(NE.held_out).hierarchy, 1) + '. With lying scouts the coordinator scored ' + num(NE.held_out.rows.filter(function (r) { return r.key === 'nest-k7-liars'; })[0].scores.hierarchy, 1) + '.' }
+          note: 'All 24 missions: NatureSwarm with network-wide sharing scored ' + num(allOf(NE.held_out)['roost-v3'], 1) + ', the message board ' + num(allOf(NE.held_out).board, 1) + ' and the central coordinator ' + num(allOf(NE.held_out).hierarchy, 1) + '. With lying scouts the coordinator scored ' + num(NE.held_out.rows.filter(function (r) { return r.key === 'nest-k7-liars'; })[0].scores.hierarchy, 1) + '.' }
       ];
       var ch0 = new Chart(c0.body, neSpec(views0[0].part), { tableHost: c0.table });
       c0.note.textContent = views0[0].note;
@@ -499,10 +508,10 @@
     }
 
     // 02 scaling, one tab per model
-    var c1 = card('chart-scaling', { title: 'Victims rescued against team size', sub: 'Drone search and rescue; open dots, the coordinator’s six episodes at each size.', source: fig('scaling') });
+    var c1 = card('chart-scaling', { title: 'Victims rescued against team size', sub: 'Drone search and rescue; open dots, the central coordinator’s six episodes at each size.', source: fig('scaling') });
     if (c1) {
       var models = R.scaling.models, start = 2;
-      var noteOf = function (m) { return 'Coordinator minus response-threshold drones at 128 drones: ' + signed(m.gap128) + ' points (' + m.note + ').' + (m.model === 'Gemini 4 Argon' ? ' Argon’s coordinator is compared with the drones of the three smaller models; its own NatureSwarm ran from 32 drones.' : ''); };
+      var noteOf = function (m) { return 'Central coordinator minus response-threshold drones at 128 drones: ' + signed(m.gap128) + ' points (' + m.note + ').' + (m.model === 'Gemini 4 Argon' ? ' Argon’s coordinator is compared with the drones of the three smaller models; its own NatureSwarm ran from 32 drones.' : ' NatureSwarm in its default setting.' + (m.district ? '' : ' Coordinators for each district were not run with this model.')); };
       var ch1 = new Chart(c1.body, scalingSpec(models[start]), { tableHost: c1.table });
       c1.note.textContent = noteOf(models[start]);
       var seg = segmented(c1.controls, 'Language model', models.map(function (m) { return m.model; }), function (i) { ch1.update(scalingSpec(models[i])); c1.note.textContent = noteOf(models[i]); });
@@ -529,15 +538,15 @@
         return { aria: 'Prompt tokens per call against team size for four designs',
           x: SIZE_AXIS(T.sizes, 6.6, 150), y: { type: 'linear', domain: [0, 15000], ticks: [0, 5000, 10000, 15000], label: 'Prompt tokens per call', tick: kf, fmt: function (v) { return num(v); } },
           series: [
-            { id: 'c', name: 'Coordinator', label: 'Coordinator', color: C.coordinator, marker: 'circle', width: 2.6, points: zip(T.sizes, T.coordinator) },
-            { id: 'w', name: 'NatureSwarm, whole-network relay', label: 'NatureSwarm,\nwhole-network relay', color: C.swarm, dash: '5 5', marker: 'diamond', open: true, width: 1.8, points: zip(T.sizes, T.teamwide) },
+            { id: 'c', name: 'Central coordinator', label: 'Central coordinator', color: C.coordinator, marker: 'circle', width: 2.6, points: zip(T.sizes, T.coordinator) },
+            { id: 'w', name: 'NatureSwarm with network-wide sharing', label: 'NatureSwarm with\nnetwork-wide sharing', color: C.swarm, dash: '5 5', marker: 'diamond', open: true, width: 1.8, points: zip(T.sizes, T.teamwide) },
             { id: 'n', name: 'NatureSwarm', label: 'NatureSwarm', color: C.swarm, marker: 'diamond', points: zip(T.sizes, T.natureswarm) },
             { id: 't', name: 'Response-threshold drones', label: 'Response-threshold drones', color: C.threshold, marker: 'triangle', points: zip(T.sizes, T.threshold) }
           ] };
       };
       var views2 = [
         { spec: padSpec, title: 'Victims rescued against prompt length', src: fig('padding'), note: 'At about 13,800 prompt tokens, the padded eight-drone coordinator rescued ' + num(P.foreign.rescued[3], 1) + '% and the real team of 128 drones ' + num(P.real.rescued[4], 1) + '%.' },
-        { spec: tokSpec, title: 'Prompt tokens per call against team size', src: fig('tokens'), note: 'With 128 drones a call of the coordinator held ' + num(T.coordinator[4]) + ' prompt tokens and a call of a response-threshold drone ' + num(T.threshold[4]) + '. ' + fig('tokens') + ' shows the coordinator and the response-threshold drones; the NatureSwarm lines are stored values of the same study.' }
+        { spec: tokSpec, title: 'Prompt tokens per call against team size', src: fig('tokens'), note: 'With 128 drones a call of the central coordinator held ' + num(T.coordinator[4]) + ' prompt tokens and a call of a response-threshold drone ' + num(T.threshold[4]) + '. ' + fig('tokens') + ' shows the coordinator and the response-threshold drones; the NatureSwarm lines are stored values of the same study.' }
       ];
       var ch2 = new Chart(c2.body, views2[0].spec(), { tableHost: c2.table });
       c2.note.textContent = views2[0].note;
@@ -546,21 +555,25 @@
       });
     }
 
-    // 04 128 to 1,024 drones: victims rescued and the list price of an episode
+    // 04 128 to 1,024 drones: victims rescued and the list price of an episode (Fig. 2f, with the message board)
     var F = R.frontier;
     var c4 = card('chart-frontier', { title: 'Victims rescued, 128 to 1,024 drones', sub: 'Mean of both worlds; the axis starts at 60%.', source: fig('frontier') });
     if (c4 && F) {
       var fs = function (yOf) {
-        var defs = [['coordinator', 'Coordinator, Gemini 4 Argon', C.coordinator, 'circle', 'Coordinator (Argon)'], ['natureswarm', 'NatureSwarm, Gemini 2.5 Flash-Lite', C.swarm, 'diamond', 'NatureSwarm (2.5 Flash-Lite)'],
+        var defs = [['coordinator', 'Central coordinator, Gemini 4 Argon', C.coordinator, 'circle', 'Coordinator (Argon)'], ['natureswarm', 'NatureSwarm, Gemini 2.5 Flash-Lite', C.swarm, 'diamond', 'NatureSwarm (2.5 Flash-Lite)'],
           ['threshold', 'Response-threshold drones, Gemini 2.5 Flash-Lite', C.threshold, 'triangle', 'Response-threshold drones (2.5 Flash-Lite)']];
+        if (F.board) defs.push(['board', 'Message board, Gemini 2.5 Flash-Lite', C.board, 'square', 'Message board (2.5 Flash-Lite)']);
         return defs.map(function (d) { return { id: d[0], name: d[1], key: d[4], color: d[2], marker: d[3], width: d[0] === 'coordinator' ? 2.6 : 2.25, points: yOf(F[d[0]]) }; });
       };
+      var last4 = String(F.sizes[F.sizes.length - 1]);
       var views4 = [
-        { title: 'Victims rescued, 128 to 1,024 drones', sub: 'Mean of both worlds; the axis starts at 60%.', note: 'Gemini 4 Argon ran the coordinator, Gemini 2.5 Flash-Lite the drones.',
+        { title: 'Victims rescued, 128 to 1,024 drones', sub: 'Mean of both worlds; the axis starts at 60%.',
+          note: 'Gemini 4 Argon ran the central coordinator, Gemini 2.5 Flash-Lite the drones and the message board.' + (F.board ? ' With 1,024 drones the board rescued ' + num(F.board.rescued[F.board.rescued.length - 1], 1) + '% and NatureSwarm ' + num(F.natureswarm.rescued[F.natureswarm.rescued.length - 1], 1) + '%.' : ''),
           spec: function () { return { aria: 'Victims rescued with 128 to 1,024 drones', labels: false, x: SIZE_AXIS(F.sizes, 105, 1250), y: PCT(60, 100, [60, 70, 80, 90, 100]), series: fs(function (d) { return zip(F.sizes, d.rescued); }) }; } },
-        { title: 'List price of an episode', sub: 'US$, mean of both worlds.', note: 'Gemini 4 Argon ran the coordinator, Gemini 2.5 Flash-Lite the drones. The response-threshold drones were priced from 256 drones.',
+        { title: 'List price of an episode', sub: 'US$, mean of both worlds; log scale.',
+          note: 'The response-threshold drones were priced from 256 drones.' + (F.board ? ' With 1,024 drones an episode on the message board cost US$' + num(F.board.price[last4], 2) + ', 19 times NatureSwarm’s US$' + num(F.natureswarm.price[last4], 2) + ', as each call read every post.' : ''),
           spec: function () { return { aria: 'List price of an episode with 128 to 1,024 drones', labels: false, x: SIZE_AXIS(F.sizes, 105, 1250),
-            y: { type: 'linear', domain: [0, 8], ticks: [0, 2, 4, 6, 8], label: 'US$ per episode', fmt: function (v) { return 'US$' + num(v, 2); } },
+            y: { type: 'log', domain: [0.15, 60], ticks: [0.3, 1, 3, 10, 30], label: 'US$ per episode', tick: function (v) { return num(v, v < 1 ? 1 : 0); }, fmt: function (v) { return 'US$' + num(v, 2); } },
             series: fs(function (d) { return F.sizes.filter(function (n) { return d.price[String(n)] !== undefined; }).map(function (n) { return [n, d.price[String(n)]]; }); }) }; } }
       ];
       var ch4 = new Chart(c4.body, views4[0].spec(), { tableHost: c4.table });
@@ -568,29 +581,55 @@
       segmented(c4.controls, 'View', ['Victims rescued', 'List price'], function (i) { var v = views4[i]; ch4.update(v.spec()); c4.title.textContent = v.title; c4.sub.textContent = v.sub; c4.note.textContent = v.note; });
     }
 
-    // 05 PandemicEnv: infections averted by number of counties, the registered confirmation
-    var cP = card('chart-pandemic', { title: 'Infections of the variant averted', sub: 'Counties around Dallas, three seeds; against no action on the same seed.', source: fig('pandemic') });
+    // 04b the message board against NatureSwarm and the central coordinator (Supplementary Note 34; Results)
+    var BD = R.board;
+    var cB = card('chart-board', { title: 'Victims rescued against team size', sub: 'Means of Gemini 2.5 Flash-Lite and Gemini 3.1 Flash-Lite, both worlds.', source: 'Supplementary Note 34' });
+    if (cB && BD) {
+      var bdSeries = function (D) {
+        var out = [
+          { id: 'c', name: 'Central coordinator', label: 'Central coordinator', color: C.coordinator, marker: 'circle', width: 2.6, points: zip(D.sizes, D.coordinator) },
+          { id: 'b', name: 'Message board', label: 'Message board', color: C.board, marker: 'square', width: 2.6, points: zip(D.sizes, D.board) },
+          { id: 'n', name: 'NatureSwarm', label: 'NatureSwarm', color: C.swarm, marker: 'diamond', width: 2.6, points: zip(D.sizes, D.natureswarm) }];
+        if (D.threshold) out.splice(2, 0, { id: 't', name: 'Response-threshold drones', label: 'Response-threshold\ndrones', color: C.threshold, marker: 'triangle', dash: '2 4', width: 1.8, points: zip(D.sizes, D.threshold) });
+        return out;
+      };
+      var viewsB = [
+        { title: 'Victims rescued against team size', sub: 'Means of Gemini 2.5 Flash-Lite and Gemini 3.1 Flash-Lite, both worlds.',
+          note: 'With 128 drones the board rescued ' + num(BD.board[BD.board.length - 1], 1) + '% and NatureSwarm ' + num(BD.natureswarm[BD.natureswarm.length - 1], 1) + '%. From 8 to 128 drones the board lost 2.6 points per doubling, the central coordinator 8.4 and NatureSwarm 0.6.',
+          spec: function () { return { aria: 'Victims rescued against team size: message board, NatureSwarm, central coordinator and response-threshold drones', x: SIZE_AXIS(BD.sizes, 6.6, 150), y: PCT(40, 100, [40, 60, 80, 100]), series: bdSeries(BD) }; } },
+        { title: 'Run by Gemini 4 Argon', sub: 'Means of both worlds, 32 to 128 drones.',
+          note: 'Averaged over 32 to 128 drones, Argon’s board rescued 11.3 points fewer than Argon’s NatureSwarm and 15.6 fewer than its central coordinator. By the end its drones had searched 85% of the area, against 93% and 97%.',
+          spec: function () { return { aria: 'Victims rescued by Argon’s message board, NatureSwarm and central coordinator', x: SIZE_AXIS(BD.argon.sizes, 26, 158), y: PCT(40, 100, [40, 60, 80, 100]), series: bdSeries(BD.argon) }; } }
+      ];
+      var chB = new Chart(cB.body, viewsB[0].spec(), { tableHost: cB.table });
+      cB.note.textContent = viewsB[0].note;
+      if (BD.argon) segmented(cB.controls, 'View', ['Smaller models', 'Frontier model'], function (i) { var v = viewsB[i]; chB.update(v.spec()); cB.title.textContent = v.title; cB.sub.textContent = v.sub; cB.note.textContent = v.note; });
+    }
+
+    // 05 PandemicEnv: infections averted by number of counties, the registered confirmation P6 with general alerts (Fig. 2h)
+    var cP = card('chart-pandemic', { title: 'Infections with the variant averted', sub: 'Counties around Dallas, three new seeds; against no action on the same seed.', source: fig('pandemic') });
     if (cP && R.pandemic) {
       var PD = R.pandemic, pm = 0, pall = 0;
       var pdSpec = function () {
         var m = PD.models[pm], sfx = pall ? '_all' : '';
+        var series = [
+          { id: 'd', name: 'Detection program, no language model', label: 'Detection program', tipName: 'Detection program', color: C.grey, dash: '5 5', marker: 'down', open: true, width: 1.8, points: zip(PD.sizes, PD['detection' + sfx]) },
+          { id: 'c', name: 'State coordinator', label: 'State coordinator', color: C.coordinator, marker: 'circle', width: 2.6, points: zip(PD.sizes, m['coordinator' + sfx]) },
+          { id: 'n', name: 'NatureSwarm', label: 'NatureSwarm', color: C.swarm, marker: 'diamond', width: 2.6, points: zip(PD.sizes, m['natureswarm' + sfx]) }];
+        // the message board's infections averted are given for the variant only (Supplementary Note 34)
+        if (!pall && m.board) series.splice(1, 0, { id: 'b', name: 'Message board', label: 'Message board', color: C.board, marker: 'square', width: 1.8, points: zip(PD.sizes, m.board).filter(function (p) { return p[1] !== null; }) });
         return { aria: 'Infections averted against the number of counties, ' + m.model,
           x: { type: 'log', domain: [12.5, 1330], ticks: PD.sizes, label: 'Counties', fmt: function (v) { return num(v); }, tip: function (v) { return num(v) + ' counties'; } },
-          y: PCT(0, 100, [0, 25, 50, 75, 100], pall ? 'All infections averted (%)' : 'Infections of the variant averted (%)'),
-          series: [
-            { id: 'd', name: 'Detection program, no language model', label: 'Detection program', tipName: 'Detection program', color: C.grey, dash: '5 5', marker: 'down', open: true, width: 1.8, points: zip(PD.sizes, PD['detection' + sfx]) },
-            { id: 'c', name: 'State coordinator', label: 'State coordinator', color: C.coordinator, marker: 'circle', width: 2.6, points: zip(PD.sizes, m['coordinator' + sfx]) },
-            { id: 'n', name: 'NatureSwarm', label: 'NatureSwarm', color: C.swarm, marker: 'diamond', width: 2.6, points: zip(PD.sizes, m['natureswarm' + sfx]) }
-          ] };
+          y: PCT(0, 100, [0, 25, 50, 75, 100], pall ? 'All infections averted (%)' : 'Infections with the variant averted (%)'), series: series };
       };
-      var ci = function (t) { return ' (CI ' + num(Math.min(Math.abs(t.lo), Math.abs(t.hi)), 1) + ' to ' + num(Math.max(Math.abs(t.lo), Math.abs(t.hi)), 1) + ')'; };
+      var ci = function (t) { return ' (CI ' + num(t.lo, 1) + ' to ' + num(t.hi, 1) + ')'; };
       var pdNote = function () {
         var a = PD.natureswarm_minus_coordinator, b = PD.natureswarm_minus_coordinator_all;
-        return pall ? 'The secondary outcome. On all infections NatureSwarm averted ' + num(Math.abs(b.mean), 1) + ' points ' + (b.mean < 0 ? 'less' : 'more') + ' than the state coordinators' + ci(b) + '.'
-          : 'The primary outcome. Over both models and all sizes NatureSwarm averted ' + num(a.mean, 1) + ' points more than the state coordinators' + ci(a) + '.';
+        return pall ? 'On all infections NatureSwarm averted ' + num(b.mean, 1) + ' points more than the state coordinators' + ci(b) + '. Values to whole points, as Supplementary Note 32 gives them.'
+          : 'The task’s score. Over both models and all sizes NatureSwarm averted ' + num(a.mean, 1) + ' points more than the state coordinators' + ci(a) + '. With 256 counties the message board averted 15.5% and NatureSwarm 87.6%, means of both models.';
       };
       var chP = new Chart(cP.body, pdSpec(), { tableHost: cP.table });
-      var pdRedraw = function () { chP.update(pdSpec()); cP.title.textContent = pall ? 'All infections averted' : 'Infections of the variant averted'; cP.note.textContent = pdNote(); };
+      var pdRedraw = function () { chP.update(pdSpec()); cP.title.textContent = pall ? 'All infections averted' : 'Infections with the variant averted'; cP.note.textContent = pdNote(); };
       cP.note.textContent = pdNote();
       segmented(cP.controls, 'Language model', PD.models.map(function (m) { return m.model; }), function (i) { pm = i; pdRedraw(); });
       segmented(cP.controls, 'Outcome', ['The variant', 'All infections'], function (i) { pall = i; pdRedraw(); });
@@ -620,15 +659,15 @@
           x: { type: 'linear', domain: [0, 59], ticks: [0, 15, 30, 45, 59], label: 'Time steps', tip: function (v) { return 'Time step ' + v; } }, y: PCT(0, 100, [0, 25, 50, 75, 100]),
           windows: [{ x0: SB.window[0] - 0.5, x1: SB.window[1] + 0.5, label: 'base silent' }],
           series: [
-            mk('w', 'Coordinator, working base', 'working', C.coordinator, { dash: '2 5', width: 1.6, label: null }),
+            mk('w', 'Central coordinator, working base', 'working', C.coordinator, { dash: '2 5', width: 1.6, label: null }),
             mk('b', 'Bee', 'bee', C.bee), mk('t', 'Response-threshold drones', 'threshold', C.threshold),
-            mk('c', 'Coordinator', 'coordinator', C.coordinator, { width: 2.6 }), mk('n', 'NatureSwarm, whole-network relay', 'teamwide', C.swarm, { width: 2.6, label: 'NatureSwarm,\nwhole-network relay' })
+            mk('c', 'Central coordinator', 'coordinator', C.coordinator, { width: 2.6 }), mk('n', 'NatureSwarm with network-wide sharing', 'teamwide', C.swarm, { width: 2.6, label: 'NatureSwarm with\nnetwork-wide sharing' })
           ] };
       };
       var views5 = [
-        { spec: function () { return rtSpec(RT.panels[0]); }, title: 'Victims rescued in simulated real time', sub: 'Model calls take time; dotted, the span law’s prediction with its 95% interval.', src: fig('realtime'), note: 'With 256 drones Argon’s coordinator rescued ' + num(RT.panels[0].observed[4], 1) + '%; the law predicted ' + num(RT.panels[0].predicted[4], 1) + '%. Open diamonds at 32 and 64 drones: NatureSwarm run by Argon itself.' },
-        { spec: function () { return rtSpec(RT.panels[1]); }, title: 'Victims rescued in simulated real time', sub: 'Two-level coordinator; dotted, the span law’s prediction with its 95% interval.', src: fig('realtime'), note: 'A two-level coordinator: one coordinator per district reports to a top coordinator. With 256 drones it rescued ' + num(RT.panels[1].observed[4], 1) + '%.' },
-        { spec: sbSpec, title: 'Victims rescued while the base was silent', sub: 'Time steps 15 to 44 without the base; two models, 20 episodes per design.', src: fig('silent'), note: 'After 60 time steps: NatureSwarm, whole-network relay, ' + num(SB.teamwide[59], 1) + '%; coordinator ' + num(SB.coordinator[59], 1) + '%; coordinator with a working base ' + num(SB.working[59], 1) + '%.' }
+        { spec: function () { return rtSpec(RT.panels[0]); }, title: 'Victims rescued in simulated real time', sub: 'Model calls take time; dotted, the span law’s prediction with its 95% interval.', src: fig('realtime'), note: 'With 256 drones Argon’s central coordinator rescued ' + num(RT.panels[0].observed[4], 1) + '%; the law predicted ' + num(RT.panels[0].predicted[4], 1) + '%. Open diamonds at 32 and 64 drones: NatureSwarm run by Argon itself, as Fig. 6d draws it; over 20 world instances it rescued 18.9 points more than Argon’s coordinator.' },
+        { spec: function () { return rtSpec(RT.panels[1]); }, title: 'Victims rescued in simulated real time', sub: 'Argon’s two-level coordinator; dotted, the span law’s prediction with its 95% interval.', src: fig('realtime'), note: 'A two-level coordinator: the coordinators of groups of about ten drones report to a top coordinator. With 256 drones it rescued ' + num(RT.panels[1].observed[4], 1) + '%. With 32 and 64 drones it rescued 36.1 points fewer than Argon’s NatureSwarm (CI 29.2 to 43.1), because its orders pass through two model calls in turn.' },
+        { spec: sbSpec, title: 'Victims rescued while the base was silent', sub: 'Time steps 15 to 44 without the base; two models, 20 episodes per design.', src: fig('silent'), note: 'After 60 time steps: NatureSwarm with network-wide sharing ' + num(SB.teamwide[59], 1) + '%; central coordinator ' + num(SB.coordinator[59], 1) + '%; coordinator with a working base ' + num(SB.working[59], 1) + '%.' }
       ];
       var ch5 = new Chart(c5.body, views5[0].spec(), { tableHost: c5.table });
       c5.note.textContent = views5[0].note;
@@ -644,29 +683,30 @@
       c5.controls.insertBefore(seg5, replay);
     }
 
-    // 07 the span-of-control law: predicted against observed for the larger teams (the line of each model is in the lab)
-    var c3 = card('chart-law', { title: 'Predicted against observed advantage of the coordinator', sub: '', source: 'Fig. 4f' });
-    if (c3) {
+    // 07 the span-of-control law: predicted against observed rescues for the larger teams (Fig. 4f, v84); the line of each
+    // model is in the lab. The 17 larger teams of the seven models (loss per doubling fitted on 8 to 32 drones) and, as open
+    // diamonds, the four new models of the fifth test (loss per doubling set from their misplaced orders, predicted in advance).
+    var c3 = card('chart-law', { title: 'Predicted against observed rescues of the coordinator', sub: '', source: 'Fig. 4f' });
+    if (c3 && R.law && R.law.models[0] && R.law.models[0].S8 != null) {
       var L = R.law, pick = Math.max(0, L.models.map(function (m) { return m.model; }).indexOf('Gemini 3.1 Flash-Lite'));
       var paritySpec = function () {
-        var series = [], errors = [];
+        var series = [];
         L.models.forEach(function (m, k) {
-          var on = k === pick, pts = m.points.filter(function (p) { return !p.fitted; });
+          var on = k === pick, fresh = m.group === 'new', pts = m.points.filter(function (p) { return !p.fitted; });
           if (!pts.length) return;
-          series.push({ id: 'p' + k, name: m.model, color: on ? C.coordinator : C.grey, opacity: on ? 1 : 0.6, line: false, marker: 'circle', size: on ? 4.8 : 3.8,
+          series.push({ id: 'p' + k, name: m.model, color: on ? C.coordinator : C.grey, opacity: on ? 1 : 0.6, line: false, marker: fresh ? 'diamond' : 'circle', open: fresh, size: on ? 4.8 : 3.8,
             points: pts.map(function (p) {
-              return [p.predicted, p.observed, { open: !p.inside, ring: on && p.late, title: m.model + ', ' + num(p.n) + ' drones', label: num(p.n) + ' drones',
-                tip: [['predicted', signed(p.predicted) + ' points'], ['observed', signed(p.observed) + ' points'], ['95% prediction interval', signed(p.predicted - p.half) + ' to ' + signed(p.predicted + p.half)], ['', p.inside ? 'inside the interval' : 'outside the interval']] }];
+              return [p.predicted, p.observed, { ring: on && p.late && !fresh, title: m.model + ', ' + num(p.n) + ' drones', label: num(p.n) + ' drones',
+                tip: [['predicted', num(p.predicted, 1) + '%'], ['observed', num(p.observed, 1) + '%'], ['', fresh ? 'predicted before the run' : p.late ? 'run after the law was written' : 'run before the law was written']] }];
             }) });
-          pts.forEach(function (p) { errors.push({ x: p.predicted, lo: p.predicted - p.half, hi: p.predicted + p.half, color: on ? C.coordinator : C.grey, width: on ? 2.2 : 1.4, opacity: on ? 0.5 : 0.3 }); });
         });
         series.sort(function (a, b) { return (a.color === C.coordinator) - (b.color === C.coordinator); });
-        var ax = function (label) { return { type: 'linear', domain: [-70, 20], ticks: [-60, -40, -20, 0, 20], label: label, fmt: function (v) { return signed(v); }, tick: function (v) { return num(v); } }; };
-        return { aria: 'Predicted against observed coordinator advantage for ' + L.predicted_teams + ' larger teams', hover: 'point', legend: false, tableSeries: 'Model',
-          x: ax('Predicted advantage (points)'), y: ax('Observed advantage (points)'), refs: [{ diag: [-70, 20] }],
-          notes: [{ px: 0.03, py: 0.08, text: 'on the line: predicted exactly' }], series: series, errors: errors };
+        var ax = function (label) { return { type: 'linear', domain: [0, 100], ticks: [0, 25, 50, 75, 100], label: label, fmt: function (v) { return num(v, 1) + '%'; }, tick: function (v) { return num(v); } }; };
+        return { aria: 'Predicted against observed rescues of the central coordinator for ' + L.predicted_teams + ' larger teams of seven models and eight teams of four new models', hover: 'point', legend: false, tableSeries: 'Model',
+          x: ax('Predicted rescues (%)'), y: ax('Observed rescues (%)'), refs: [{ diag: [0, 100] }],
+          notes: [{ px: 0.03, py: 0.08, text: 'on the line: predicted exactly' }], series: series };
       };
-      c3.sub.textContent = L.predicted_teams + ' larger teams; bars, 95% prediction intervals; open markers lie outside them.';
+      c3.sub.textContent = L.predicted_teams + ' larger teams of seven models (circles) and the four new models of the fifth test (open diamonds).';
       var ch3 = new Chart(c3.body, paritySpec(), { tableHost: c3.table });
       var chips = h('div', 'chips', null, c3.controls);
       chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Model');
@@ -676,7 +716,29 @@
         b.addEventListener('click', function () { pick = k; cb.forEach(function (x, j) { x.setAttribute('aria-pressed', j === k ? 'true' : 'false'); }); ch3.update(paritySpec()); });
         return b;
       });
-      c3.note.textContent = 'A ring marks a team that was run after the law was written. Argon’s points reach 1,024 drones.';
+      c3.note.textContent = 'Mean error with 64 and 128 drones: ' + num(L.mae.six, 1) + ' points for six models and ' + num(L.mae.seven, 1) + ' with gpt-oss 20B; ' + num(L.mae.larger, 1) + ' over all 17 larger teams, Argon’s up to 1,024 drones. The four new models: ' + num(L.mae['new'], 2) + ' points. A ring marks a team run after the law was written.';
+    }
+
+    // 07b NatureSwarm against the strongest central designs under failures, 64 drones (Supplementary Note 23)
+    var cS = card('chart-strong', { title: 'NatureSwarm minus each central design', sub: '64 drones, two smaller models; points of victims rescued, with 95% CIs.', source: 'Supplementary Note 23' });
+    if (cS && R.failures) {
+      var FL = R.failures, nC = FL.conditions.length, MK = ['circle', 'square', 'down'], COL = [C.coordinator, C.district, C.twolevel];
+      var stSpec = function () {
+        var narrow = cS.body.clientWidth < 540, errors = [];
+        var series = FL.designs.map(function (d, j) {
+          var dx = (j - 1) * (narrow ? 9 : 16);
+          d.lead.forEach(function (v, i) { errors.push({ x: i + 1, dx: dx, lo: d.lo[i], hi: d.hi[i], color: COL[j], width: 2, opacity: 0.6 }); });
+          return { id: 's' + j, name: d.name, color: COL[j], line: false, marker: MK[j], size: 5.2, points: d.lead.map(function (v, i) { return [i + 1, v, { dx: dx }]; }) };
+        });
+        return { aria: 'NatureSwarm minus each of three central designs under a silent base or radio loss, 64 drones', labels: false,
+          x: { type: 'linear', domain: [0.5, nC + 0.5], ticks: FL.conditions.map(function (c, i) { return i + 1; }), label: 'World and failure',
+            tick: function (v) { return narrow ? FL.short[v - 1].replace('\n', ' ').replace('Shared, ', 'S, ').replace('Coupled, ', 'C, ').replace('silent base', 'silent').replace('radio loss', 'radio') : FL.short[v - 1].replace('\n', ' '); },
+            fmt: function (v) { return FL.conditions[v - 1]; }, tip: function (v) { return FL.conditions[v - 1]; } },
+          y: { type: 'linear', domain: [0, 55], ticks: [0, 10, 20, 30, 40, 50], label: 'NatureSwarm minus the design (points)', fmt: function (v) { return '+' + num(v, 1); } },
+          series: series, errors: errors };
+      };
+      new Chart(cS.body, stSpec(), { tableHost: cS.table });
+      cS.note.textContent = 'In all 12 tests NatureSwarm rescued more, by 9.9 to 46.9 points. With reliable links the coordinator with the planner tool rescued 3.8 points more than NatureSwarm in the shared area and 5.9 in the coupled world.' + (cS.body.clientWidth < 540 ? ' S, shared area; C, coupled world.' : '');
     }
 
     // 08 evolution: the share of each population that keeps a coordinator, by generation (data/evolution.js)
@@ -684,7 +746,7 @@
     var c8 = card('chart-evolution', { title: 'Organizations with a coordinator, by generation', sub: 'Ten organizations per population, one line per population; every population starts with five coordinators.', source: 'Fig. 5c' });
     if (c8 && EV && EV.lines && EV.lines.length) {
       var frontier = function (l) { return l.model === 'Gemini 4 Argon'; };
-      var house = function (t) { return String(t).replace(/neighbour-only relay/g, 'neighbour relay').replace(/team-wide relay/g, 'whole-network relay'); };
+      var house = function (t) { return String(t).replace(/NatureSwarm, neighbour-only relay/g, 'NatureSwarm with neighbour sharing').replace(/NatureSwarm, team-wide relay/g, 'NatureSwarm with network-wide sharing').replace(/neighbour-only relay/g, 'neighbour sharing').replace(/team-wide relay/g, 'network-wide sharing'); };
       var nSmall = EV.lines.filter(function (l) { return !frontier(l); }).length, nBig = EV.lines.length - nSmall, seen = {};
       var evSeries = EV.lines.map(function (l, k) {
         var big = frontier(l), grp = big ? 'f' : 's', first = !seen[grp]; seen[grp] = true;

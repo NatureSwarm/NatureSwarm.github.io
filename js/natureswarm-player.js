@@ -19,7 +19,7 @@
   const INK = '#18222d';
   // While a scene draws into one panel of a comparison, its text is enlarged (FS) and its HUD is captured (SINK).
   let SINK = null, FS = 1;
-  const DESIGN_NAME = { bee: 'Bee design', ant: 'Ant design', flock: 'Flock design', broadcast: 'Broadcast', hierarchy: 'Coordinator', solitary: 'Solitary agents', 'roost-v3': 'Team-wide NatureSwarm' };
+  const DESIGN_NAME = { bee: 'Bee design', ant: 'Ant design', flock: 'Flock design', broadcast: 'Broadcast', hierarchy: 'Coordinator', solitary: 'Solitary agents', 'roost-v3': 'NatureSwarm with network-wide sharing' };
 
   // ------------------------------------------------------------------ helpers
   function rng(seed) {

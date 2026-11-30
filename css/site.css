@@ -393,6 +393,7 @@ span.figref { cursor: default; }
 .pan-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--soft); }
 .pan-stats dd { margin: 0; font-family: var(--display); font-size: 28px; font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; color: var(--ink); white-space: nowrap; }
 .pan-stats dt { margin-top: 4px; font-size: 14.5px; line-height: 1.35; color: var(--text); }
+.pan-stats.three > div:first-child { grid-column: 1 / -1; }
 
 /* ------------------------------------------------------------------ 2. span of control */
 .law-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px; align-items: start; }
@@ -414,6 +415,10 @@ span.figref { cursor: default; }
 .k-dash { width: 22px; border-top: 2.5px dashed var(--co); }
 .k-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--co); }
 .k-star { width: 10px; height: 10px; background: var(--ink); transform: rotate(45deg); }
+.k-ring { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--co); opacity: 0.8; }
+.k-rt { width: 22px; border-top: 2.5px dotted #1c9e6b; }
+/* v84: the four models of the law's fifth test stand on a row of their own */
+.pick .law-sep { display: block; flex-basis: 100%; min-height: 0; margin-top: 6px; padding: 0; border: 0; border-radius: 0; background: none; font-size: 13.5px; font-weight: 600; color: var(--muted); }
 .law-read { min-width: 0; }
 .law-params { margin: 0; display: grid; gap: 10px; }
 .law-params > div { display: flex; flex-direction: column-reverse; padding: 13px 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--soft); }
@@ -562,7 +567,7 @@ span.figref { cursor: default; }
   .duel-notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; align-items: start; border-top: 1px solid var(--line); border-left: 0; padding: 18px 0 0; margin-top: 4px; }
   .duel-notes .allseeds { grid-column: 2; grid-row: 1 / 4; margin-top: 0; }
   .law-grid { grid-template-columns: minmax(0, 1fr); }
-  .law-params { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .law-params { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {
   .glance { margin-top: -78px; }
