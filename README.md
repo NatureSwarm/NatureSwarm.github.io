@@ -1,7 +1,7 @@
 # natureswarm.github.io
 
 The project page of **NatureSwarm: nature-inspired coordination for teams of language-model agents**,
-served at <https://natureswarm.github.io>.
+served at <https://natureswarm.com>.
 
 - `index.html`: the page (demos played from recorded episodes, interactive result charts, method, video, team).
 - `viewer.html`: the episode viewer with the bundled recordings in `traces/`.
