@@ -10,7 +10,6 @@
 .orgs li { display: inline-flex; align-items: center; gap: 8px; transition: transform 0.2s ease; }
 .orgs li:hover { transform: translateY(-2px); }
 .orgs img { display: block; width: auto; max-width: 100%; }
-.orgs .together span { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; color: #0f1b2d; }
 .orgs .word span { font-family: var(--display); font-weight: 800; font-size: 21px; letter-spacing: -0.02em; color: #1b2440; }
 
 /* ---------------------------------------------------------------- the controls above a chart */
