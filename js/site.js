@@ -28,13 +28,73 @@
   }
 
   // ------------------------------------------------------------------ reveals
+  // Blocks rise into place as they come into view. Blocks that arrive together follow one another; the children of a
+  // block marked data-stagger rise one after another. Without JavaScript (no .js class) nothing is hidden.
   const reveals = $$('.reveal');
-  const showAll = () => reveals.forEach((r) => r.classList.add('in'));
+  $$('.reveal[data-stagger]').forEach((r) => Array.from(r.children).forEach((c, i) => { c.classList.add('rv'); c.style.setProperty('--ri', i); }));
+  // once risen, a block hands its transitions back to its own styles (so that hover effects are not delayed)
+  const settle = (r) => setTimeout(() => {
+    r.style.removeProperty('--rd');
+    Array.from(r.children).forEach((c) => { if (c.classList.contains('rv')) { c.classList.remove('rv'); c.style.removeProperty('--ri'); } });
+  }, 1400 + 75 * r.children.length);
+  const show = (r, k) => {
+    if (r.classList.contains('in')) return;
+    if (k) r.style.setProperty('--rd', (k * 0.09).toFixed(2) + 's');
+    r.classList.add('in'); settle(r);
+  };
+  const showAll = () => reveals.forEach((r) => show(r, 0));
   if (calm || !('IntersectionObserver' in window)) showAll();
   else {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+    let alive = false;
+    const io = new IntersectionObserver((es) => {
+      alive = true;
+      let k = 0;
+      es.filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+        .forEach((e) => { show(e.target, Math.min(k++, 4)); io.unobserve(e.target); });
+    }, { rootMargin: '0px 0px -8% 0px' });
     reveals.forEach((r) => io.observe(r));
-    setTimeout(showAll, 4000);          // nothing stays hidden if the observer never fires
+    setTimeout(() => { if (!alive) showAll(); }, 3000);          // nothing stays hidden if the observer never fires
+  }
+
+  // ------------------------------------------------------------------ numbers that count up when they come into view
+  // Every number in the text of an element marked data-count counts up from zero once; then the original text is put
+  // back exactly. With reduced motion, or without JavaScript, the final numbers are shown from the start.
+  const counters = $$('[data-count]');
+  if (counters.length && !calm && 'IntersectionObserver' in window) {
+    const NUM = /\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g;
+    const group = (a) => a.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const fmt = (v, tok) => {
+      const dec = (tok.split('.')[1] || '').length, txt = v.toFixed(dec);
+      if (tok.indexOf(',') < 0) return txt;
+      const parts = txt.split('.'); return group(parts[0]) + (parts[1] ? '.' + parts[1] : '');
+    };
+    const jobs = counters.map((el) => {
+      const nodes = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) if (/\d/.test(walk.currentNode.nodeValue)) nodes.push({ n: walk.currentNode, text: walk.currentNode.nodeValue });
+      const frame = (f) => nodes.forEach((o) => { o.n.nodeValue = o.text.replace(NUM, (tok) => fmt(parseFloat(tok.replace(/,/g, '')) * f, tok)); });
+      frame(0);
+      return { el, nodes, frame, done: false };
+    });
+    const run = (j) => {
+      if (j.done) return;
+      j.done = true;
+      const t0 = performance.now(), dur = +(j.el.dataset.count || 1700);
+      const tick = (now) => {
+        const u = Math.min(1, (now - t0) / dur), f = 1 - Math.pow(1 - u, 3);
+        if (u < 1) { j.frame(f); requestAnimationFrame(tick); } else j.nodes.forEach((o) => { o.n.nodeValue = o.text; });
+      };
+      requestAnimationFrame(tick);
+    };
+    const cio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const j = jobs.find((x) => x.el === e.target);
+      if (j) setTimeout(() => run(j), 200);
+      cio.unobserve(e.target);
+    }), { threshold: 0.5 });
+    jobs.forEach((j) => cio.observe(j.el));
+    // a hidden tab never runs the frames: show the final numbers rather than zeros
+    document.addEventListener('visibilitychange', () => { if (document.hidden) jobs.forEach((j) => { if (j.done) j.nodes.forEach((o) => { o.n.nodeValue = o.text; }); }); });
   }
 
   // the animals of the hero are drawn by js/hero-life.js

@@ -66,7 +66,7 @@
 
 <main id="top">
 
-<section class="hero">
+<section class="hero" data-bubbles="hero">
   <div class="hero-art" aria-hidden="true"></div>
   <canvas id="hero-swarm" aria-hidden="true"></canvas>
   <div class="hero-inner">
@@ -94,19 +94,45 @@
 <section class="glance" id="glance" aria-labelledby="glance-h">
   <div class="wrap">
     <h2 class="vh" id="glance-h">Results at a glance</h2>
-    <div class="g-row">
-      <a class="g-tile" href="#f-scale"><span class="g-viz" data-g="scale" aria-hidden="true"></span><b>41% <i>against</i> 79%</b><span>victims rescued with 128 drones</span></a>
-      <a class="g-tile" href="#f-robust"><span class="g-viz" data-g="time" aria-hidden="true"></span><b>+18.9 points</b><span>NatureSwarm in real time, over a frontier model’s coordinator</span></a>
-      <a class="g-tile" href="#f-frontier"><span class="g-viz" data-g="cost" aria-hidden="true"></span><b>US$1.94 <i>against</i> US$7.04</b><span>an episode with 1,024 drones</span></a>
-      <a class="g-tile" href="#f-pandemic"><span class="g-viz" data-g="epidemic" aria-hidden="true"></span><b>+43.8 points</b><span>of a new variant’s infections averted in an epidemic response</span></a>
+    <div class="g-row reveal" data-stagger>
+      <a class="g-tile" href="#f-scale"><span class="g-viz" data-g="scale" aria-hidden="true"></span><b data-count>41% <i>against</i> 79%</b><span>victims rescued with 128 drones</span></a>
+      <a class="g-tile" href="#f-robust"><span class="g-viz" data-g="time" aria-hidden="true"></span><b data-count>+18.9 points</b><span>NatureSwarm in real time, over a frontier model’s coordinator</span></a>
+      <a class="g-tile" href="#f-frontier"><span class="g-viz" data-g="cost" aria-hidden="true"></span><b data-count>US$1.94 <i>against</i> US$7.04</b><span>an episode with 1,024 drones</span></a>
+      <a class="g-tile" href="#f-pandemic"><span class="g-viz" data-g="epidemic" aria-hidden="true"></span><b data-count>+43.8 points</b><span>of a new variant’s infections averted in an epidemic response</span></a>
     </div>
     <p class="g-key"><span><i style="background:#1f5fae"></i>central coordinator</span><span><i style="background:#b5367a"></i>NatureSwarm</span><span><i style="background:#1c9e6b"></i>response-threshold drones</span></p>
+    <!-- the authors' institutions: the same set of logos as the Team section (media/orgs/) -->
+    <div class="org-strip reveal" data-stagger aria-label="Authors' institutions">
+      <span class="org-card"><img src="media/orgs/illinois.svg" alt="University of Illinois Urbana-Champaign" height="34"></span>
+      <span class="org-card"><img src="media/orgs/stanford.svg" alt="Stanford University" height="26"></span>
+      <span class="org-card"><img src="media/orgs/harvard.svg" alt="Harvard University" height="36"></span>
+      <span class="org-card"><img src="media/orgs/google.svg" alt="Google" height="28"></span>
+      <span class="org-card together"><img src="media/orgs/together_mark.png" alt="" height="28"><span>together.ai</span></span>
+      <span class="org-card word"><span>MatrAIx</span></span>
+    </div>
     <div class="authors" aria-label="Authors">
       <p class="byline">
       <span>Kunlun Zhu<sup>1,†,‡</sup>,</span> <span>Hongyi Du<sup>1,†</sup>,</span> <span>Junyu Lu<sup>1,†</sup>,</span> <span>Zhenhailong Wang<sup>1</sup>,</span> <span>Cheng Qian<sup>1</sup>,</span> <span>Zhongzhu Zhou<sup>2</sup>,</span> <span>Malavika Venu<sup>1</sup>,</span> <span>Xiangru Tang<sup>3</sup>,</span> <span>Xiaomin Li<sup>4,5</sup>,</span> <span>Pan Lu<sup>6,§</sup>,</span> <span>Shang Zhu<sup>7,§</sup>,</span> <span>Jiaxuan You<sup>1,§</sup>,</span> <span>James Zou<sup>6,§</sup>,</span> <span>Heng Ji<sup>1,§,*</sup></span> and <span>Gene Robinson<sup>1,§,*</sup></span></p>
       <p class="affil"><span><sup>1</sup>University of Illinois Urbana-Champaign</span> <span><sup>2</sup>The University of Sydney</span> <span><sup>3</sup>Google</span> <span><sup>4</sup>MatrAIx</span> <span><sup>5</sup>Harvard University</span> <span><sup>6</sup>Stanford University</span> <span><sup>7</sup>Together AI</span></p>
       <p class="affil marks"><span><sup>†</sup>Core contributors</span> <span><sup>‡</sup>Team lead</span> <span><sup>§</sup>Advisory committee</span> <span><sup>*</sup>Corresponding authors</span></p>
     </div>
+  </div>
+</section>
+
+<!-- ============================================================ the study in numbers
+     Verified facts only: up to 1,024 agents, 19 language models, 3 test beds, 12 designs, 24 NatureEnv missions.
+     The numbers count up once when the band comes into view (js/site.js, data-count); the drifting light is
+     js/bubbles.js. -->
+<section class="stats" id="stats" aria-labelledby="stats-h" data-bubbles="dark">
+  <div class="wrap">
+    <h2 class="vh" id="stats-h">The study in numbers</h2>
+    <ul class="stats-row reveal" data-stagger>
+      <li><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30"><g fill="currentColor"><circle cx="16" cy="16" r="3.2"/><circle cx="7" cy="9" r="2.3"/><circle cx="25" cy="9" r="2.3"/><circle cx="7" cy="23" r="2.3"/><circle cx="25" cy="23" r="2.3"/><circle cx="16" cy="4.5" r="1.7"/><circle cx="16" cy="27.5" r="1.7"/><circle cx="3.5" cy="16" r="1.7"/><circle cx="28.5" cy="16" r="1.7"/></g><path d="M16 16L7 9M16 16l9-7M16 16l-9 7M16 16l9 7" stroke="currentColor" stroke-width="1.2" opacity="0.55"/></svg></span><b><small>up to</small><span data-count>1,024</span></b><span class="st-l">agents</span></li>
+      <li><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="8" y="8" width="16" height="16" rx="3.5"/><path d="M12.5 13.5h7M12.5 18.5h4.5M12 4v4M16 4v4M20 4v4M12 24v4M16 24v4M20 24v4M4 12h4M4 16h4M4 20h4M24 12h4M24 16h4M24 20h4"/></svg></span><b><span data-count>19</span></b><span class="st-l">language models</span></li>
+      <li><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M16 4l12 6-12 6-12-6z"/><path d="M4 16l12 6 12-6" opacity="0.8"/><path d="M4 22l12 6 12-6" opacity="0.6"/></svg></span><b><span data-count>3</span></b><span class="st-l">test beds</span></li>
+      <li><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="12.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="21.5" width="7" height="7" rx="2"/><rect x="12.5" y="21.5" width="7" height="7" rx="2"/><rect x="21.5" y="21.5" width="7" height="7" rx="2"/><path d="M16 10.5v11M7 21.5v-5h18v5"/></svg></span><b><span data-count>12</span></b><span class="st-l">designs compared</span></li>
+      <li><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 28V5"/><path d="M7 6c4-2.5 7 1.5 11 0s5-2 7-1v11c-2-1-4 0-7 1s-7-2.5-11 0"/></svg></span><b><span data-count>24</span></b><span class="st-l">NatureEnv missions</span></li>
+    </ul>
   </div>
 </section>
 
@@ -278,7 +304,7 @@
 </section>
 
 <!-- ============================================================ how NatureSwarm works -->
-<section id="method" class="band">
+<section id="method" class="band" data-bubbles="light">
   <div class="wrap">
     <div class="head reveal">
       <p class="label">Design</p>
@@ -286,69 +312,182 @@
       <p class="sub">An adaptive organization: mechanisms from nature, set once for each task, and agents that keep deciding from what they currently know.</p>
     </div>
 
-    <div class="how reveal">
-      <figure>
-        <svg viewBox="0 0 340 200" role="img" aria-label="A drone beside the record it carries: areas searched, victims seen, and what each drone is doing">
-          <rect x="1" y="1" width="338" height="198" rx="18" fill="#f5f8f6" stroke="#dce6e1"/>
-          <g transform="translate(60 100)">
-            <path d="M-19 -19L19 19M19 -19L-19 19" stroke="#8a2a5d" stroke-width="3" stroke-linecap="round"/>
-            <g fill="#fff" stroke="#b5367a" stroke-width="2.5"><circle cx="-21" cy="-21" r="8"/><circle cx="21" cy="-21" r="8"/><circle cx="-21" cy="21" r="8"/><circle cx="21" cy="21" r="8"/></g>
-            <circle r="11" fill="#b5367a" stroke="#fff" stroke-width="2.5"/>
-          </g>
-          <path d="M96 100h24" stroke="#b5367a" stroke-width="2.2" stroke-dasharray="2 6" stroke-linecap="round"/>
-          <rect x="128" y="22" width="190" height="156" rx="12" fill="#fff" stroke="#c9d6d1" stroke-width="1.5"/>
-          <path d="M128 86h190M128 132h190" stroke="#e3ebe7" stroke-width="1.5"/>
-          <g fill="#e3ebe7">
-            <rect x="142" y="34" width="14" height="14" rx="3"/><rect x="159" y="34" width="14" height="14" rx="3"/><rect x="176" y="34" width="14" height="14" rx="3"/><rect x="193" y="34" width="14" height="14" rx="3"/><rect x="210" y="34" width="14" height="14" rx="3"/><rect x="227" y="34" width="14" height="14" rx="3"/><rect x="244" y="34" width="14" height="14" rx="3"/><rect x="261" y="34" width="14" height="14" rx="3"/><rect x="278" y="34" width="14" height="14" rx="3"/><rect x="295" y="34" width="14" height="14" rx="3"/>
-            <rect x="142" y="51" width="14" height="14" rx="3"/><rect x="159" y="51" width="14" height="14" rx="3"/><rect x="176" y="51" width="14" height="14" rx="3"/><rect x="193" y="51" width="14" height="14" rx="3"/><rect x="210" y="51" width="14" height="14" rx="3"/><rect x="227" y="51" width="14" height="14" rx="3"/><rect x="244" y="51" width="14" height="14" rx="3"/><rect x="261" y="51" width="14" height="14" rx="3"/><rect x="278" y="51" width="14" height="14" rx="3"/><rect x="295" y="51" width="14" height="14" rx="3"/>
-          </g>
-          <g fill="#17766b">
-            <rect x="142" y="34" width="14" height="14" rx="3"/><rect x="159" y="34" width="14" height="14" rx="3"/><rect x="176" y="34" width="14" height="14" rx="3"/><rect x="193" y="34" width="14" height="14" rx="3"/><rect x="210" y="34" width="14" height="14" rx="3"/><rect x="227" y="34" width="14" height="14" rx="3" opacity="0.55"/>
-            <rect x="142" y="51" width="14" height="14" rx="3"/><rect x="159" y="51" width="14" height="14" rx="3"/><rect x="176" y="51" width="14" height="14" rx="3" opacity="0.55"/><rect x="261" y="51" width="14" height="14" rx="3" opacity="0.55"/><rect x="278" y="51" width="14" height="14" rx="3"/><rect x="295" y="51" width="14" height="14" rx="3"/>
-          </g>
-          <g>
-            <circle cx="150" cy="109" r="7" fill="#f0a81c" stroke="#8a5a00" stroke-width="1"/><rect x="162" y="102" width="30" height="5" rx="2.5" fill="#c9d6d1"/><rect x="162" y="111" width="18" height="5" rx="2.5" fill="#e3ebe7"/>
-            <circle cx="210" cy="109" r="7" fill="#f0a81c" stroke="#8a5a00" stroke-width="1"/><rect x="222" y="102" width="30" height="5" rx="2.5" fill="#c9d6d1"/><rect x="222" y="111" width="18" height="5" rx="2.5" fill="#e3ebe7"/>
-            <circle cx="270" cy="109" r="7" fill="#f0a81c" stroke="#8a5a00" stroke-width="1" opacity="0.4"/><rect x="282" y="102" width="26" height="5" rx="2.5" fill="#e3ebe7"/><rect x="282" y="111" width="14" height="5" rx="2.5" fill="#eef2f0"/>
-          </g>
-          <g fill="none" stroke="#b5367a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M158 155h20M173 150l5 5-5 5"/><path d="M218 155h20M233 150l5 5-5 5"/><path d="M278 155h20M293 150l5 5-5 5"/>
-          </g>
-          <g fill="#b5367a"><circle cx="148" cy="155" r="5.5"/><circle cx="208" cy="155" r="5.5"/><circle cx="268" cy="155" r="5.5"/></g>
-          <rect x="183" y="149" width="12" height="12" rx="3" fill="#17766b"/><circle cx="249" cy="155" r="6" fill="#f0a81c" stroke="#8a5a00" stroke-width="1"/><rect x="303" y="149" width="12" height="12" rx="3" fill="#17766b"/>
-        </svg>
-        <figcaption><b>1</b>Every drone carries the team's record</figcaption>
-      </figure>
-      <figure>
-        <svg viewBox="0 0 340 200" role="img" aria-label="Drones within radio range of each other pass their records on; drones out of range are not linked">
-          <rect x="1" y="1" width="338" height="198" rx="18" fill="#f5f8f6" stroke="#dce6e1"/>
-          <circle cx="170" cy="100" r="78" fill="rgba(181,54,122,0.07)" stroke="#b5367a" stroke-width="1.5" stroke-dasharray="4 6"/>
-          <g stroke="#b5367a" stroke-width="2.2" stroke-linecap="round"><path d="M170 100L116 62M170 100L232 72M170 100L200 154M170 100L118 140"/></g>
-          <g stroke="#b5367a" stroke-width="1.4" stroke-linecap="round" opacity="0.45"><path d="M116 62L118 140M232 72L200 154"/></g>
-          <g fill="#fff" stroke="#17766b" stroke-width="1.6"><rect x="134" y="72" width="18" height="14" rx="3"/><rect x="192" y="79" width="18" height="14" rx="3"/><rect x="176" y="120" width="18" height="14" rx="3"/><rect x="135" y="113" width="18" height="14" rx="3"/></g>
-          <g stroke="#17766b" stroke-width="1.6" stroke-linecap="round"><path d="M138 77h10M138 81h6M196 84h10M196 88h6M180 125h10M180 129h6M139 118h10M139 122h6"/></g>
-          <g fill="#b5367a" stroke="#fff" stroke-width="2.5"><circle cx="116" cy="62" r="9.5"/><circle cx="232" cy="72" r="9.5"/><circle cx="200" cy="154" r="9.5"/><circle cx="118" cy="140" r="9.5"/><circle cx="170" cy="100" r="12"/></g>
-          <g fill="#b5367a" stroke="#fff" stroke-width="2.5" opacity="0.32"><circle cx="38" cy="44" r="9.5"/><circle cx="298" cy="158" r="9.5"/><circle cx="292" cy="34" r="9.5"/><circle cx="46" cy="166" r="9.5"/></g>
-        </svg>
-        <figcaption><b>2</b>Neighbours in radio range merge records</figcaption>
-      </figure>
-      <figure>
-        <svg viewBox="0 0 340 200" role="img" aria-label="Left: drones follow a coordinator's orders. Right: when orders come late or the base falls silent, each drone decides for itself">
-          <rect x="1" y="1" width="338" height="198" rx="18" fill="#f5f8f6" stroke="#dce6e1"/>
-          <g stroke="#1f5fae" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"><path d="M58 100L112 54M58 100L124 100M58 100L112 146"/></g>
-          <rect x="34" y="84" width="32" height="32" rx="7" fill="#fff" stroke="#1f5fae" stroke-width="2.5"/><path d="M50 92v16M42 100h16" stroke="#1f5fae" stroke-width="2.5" stroke-linecap="round"/>
-          <g fill="#1f5fae" stroke="#fff" stroke-width="2.5"><circle cx="116" cy="52" r="9.5"/><circle cx="130" cy="100" r="9.5"/><circle cx="116" cy="148" r="9.5"/></g>
-          <g fill="none" stroke="#15302b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="170" cy="66" r="12" fill="#fff"/><path d="M170 59v7l5 3"/><path d="M156 100h28M178 94l6 6-6 6"/></g>
-          <rect x="204" y="84" width="32" height="32" rx="7" fill="#eef2f0" stroke="#9aa8a4" stroke-width="2.5"/><path d="M220 92v16M212 100h16" stroke="#9aa8a4" stroke-width="2.5" stroke-linecap="round"/>
-          <g fill="none" stroke="#b5367a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M270 50h24M288 44l6 6-6 6"/><path d="M284 100h22M300 94l6 6-6 6"/><path d="M270 150h24M288 144l6 6-6 6"/></g>
-          <g fill="#b5367a" stroke="#fff" stroke-width="2.5"><circle cx="262" cy="50" r="9.5"/><circle cx="276" cy="100" r="9.5"/><circle cx="262" cy="150" r="9.5"/></g>
-          <circle cx="306" cy="50" r="6.5" fill="#f0a81c" stroke="#8a5a00" stroke-width="1"/><rect x="311" y="94" width="12" height="12" rx="3" fill="#17766b"/><circle cx="306" cy="150" r="6.5" fill="#f0a81c" stroke="#8a5a00" stroke-width="1"/>
-        </svg>
-        <figcaption><b>3</b>Orders late or base silent: drones decide</figcaption>
-      </figure>
-    </div>
+    <!-- How NatureSwarm decides, one time step (js/decide.js). A schematic of Fig. 2a-c of the manuscript: the district,
+         the record of drone 3, its options and its reply are those of the figure; the coordinator's three signals are
+         those of Fig. 2c and of the Details below. The markup is the static version (readable without JavaScript);
+         the script plays it step by step and adds the scenarios with a coordinator. -->
+    <article class="decide reveal" id="decide" aria-labelledby="decide-h">
+      <header class="dc-head">
+        <div class="dc-title">
+          <p class="kicker"><b><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3.5 2v8l6-4z" fill="currentColor"/></svg></b>Interactive</p>
+          <h3 id="decide-h">How NatureSwarm decides, one time step</h3>
+          <p class="panel-sub">Drone 3 in one district of eight drones, step by step. <button type="button" class="figref" data-full="media/paper/fig2.png" data-alt="Fig. 2 of the manuscript: how NatureSwarm works, and how it did in RescueEnv and PandemicEnv">Fig. 2a–c</button></p>
+        </div>
+        <div class="dc-scen" id="dc-scen" role="group" aria-label="Scenario" hidden>
+          <button type="button" data-scn="normal" aria-pressed="true"><i class="sc-dot ns"></i>Normal day</button>
+          <button type="button" data-scn="idle" aria-pressed="false"><i class="sc-dot co"></i>Coordinator overloaded</button>
+          <button type="button" data-scn="orders" aria-pressed="false"><i class="sc-dot co"></i>Orders unusable</button>
+          <button type="button" data-scn="silent" aria-pressed="false"><i class="sc-dot co"></i>Base goes silent</button>
+        </div>
+      </header>
 
-    <div class="mechs reveal">
+      <div class="dc-body">
+        <!-- the district: Fig. 2a (16 areas, eight drones, the fire on the right) -->
+        <div class="dc-col dc-left">
+          <div class="dc-map">
+            <svg id="dc-map" viewBox="40 122 532 532" role="img" aria-label="One district: sixteen areas, eight drones and the fire on the right. Drone 3 carries a record; drones 1 and 5 are within its radio range; drone 4 is at a trapped victim in area 15.">
+              <defs>
+                <g id="dc-drone"><path d="M-11 -11L11 11M11 -11L-11 11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><g fill="#fff" stroke="currentColor" stroke-width="2.2"><circle cx="-11" cy="-11" r="6.2"/><circle cx="11" cy="-11" r="6.2"/><circle cx="-11" cy="11" r="6.2"/><circle cx="11" cy="11" r="6.2"/></g><circle r="5.4" fill="currentColor"/></g>
+                <g id="dc-person"><circle cy="-8" r="4.6"/><path d="M-5.5 9v-8a5.5 5.5 0 0 1 11 0v8z"/></g>
+                <g id="dc-clock"><circle r="8.5" fill="#fff" stroke="#1f5fae" stroke-width="1.8"/><path d="M0 -4.6V0l3.2 2" fill="none" stroke="#1f5fae" stroke-width="1.8" stroke-linecap="round"/></g>
+              </defs>
+              <g class="m-areas">
+                <rect data-a="1" x="50" y="132" width="128" height="128"/><rect data-a="2" x="178" y="132" width="128" height="128"/><rect data-a="3" x="306" y="132" width="128" height="128"/><rect data-a="4" x="434" y="132" width="128" height="128"/>
+                <rect data-a="5" x="50" y="260" width="128" height="128"/><rect data-a="6" x="178" y="260" width="128" height="128"/><rect data-a="7" x="306" y="260" width="128" height="128"/><rect data-a="8" x="434" y="260" width="128" height="128"/>
+                <rect data-a="9" x="50" y="388" width="128" height="128"/><rect data-a="10" x="178" y="388" width="128" height="128"/><rect data-a="11" x="306" y="388" width="128" height="128"/><rect data-a="12" x="434" y="388" width="128" height="128"/>
+                <rect data-a="13" x="50" y="516" width="128" height="128"/><rect data-a="14" x="178" y="516" width="128" height="128"/><rect data-a="15" x="306" y="516" width="128" height="128"/><rect data-a="16" x="434" y="516" width="128" height="128"/>
+              </g>
+              <g class="m-nums" aria-hidden="true">
+                <text x="60" y="153">1</text><text x="188" y="153">2</text><text x="316" y="153">3</text><text x="444" y="153">4</text>
+                <text x="60" y="281">5</text><text x="188" y="281">6</text><text x="316" y="281">7</text><text x="444" y="281">8</text>
+                <text x="60" y="409">9</text><text x="188" y="409">10</text><text x="316" y="409">11</text><text x="444" y="409">12</text>
+                <text x="60" y="537">13</text><text x="188" y="537">14</text><text x="316" y="537">15</text><text x="444" y="537">16</text>
+              </g>
+              <g class="m-fire"><path class="m-fire-zone" d="M512 132C498 214 524 296 506 388S494 560 514 644H562V132z"/><path class="m-fire-edge" d="M512 132C498 214 524 296 506 388S494 560 514 644"/></g>
+              <circle class="m-range" cx="205" cy="487" r="123"/>
+              <g class="m-orders">
+                <path data-o="1" d="M305 352L122 410"/><path data-o="2" d="M305 352L143 208"/><path data-o="3" d="M305 352L205 487"/><path data-o="4" d="M305 352L405 550"/>
+                <path data-o="5" d="M305 352L283 512"/><path data-o="6" d="M305 352L389 225"/><path data-o="7" d="M305 352L457 409"/><path data-o="8" d="M305 352L297 608"/>
+              </g>
+              <g class="m-bad"><g transform="translate(224 280)"><path d="M-6 -6L6 6M6 -6L-6 6"/></g><g transform="translate(347 288)"><path d="M-6 -6L6 6M6 -6L-6 6"/></g><g transform="translate(381 380)"><path d="M-6 -6L6 6M6 -6L-6 6"/></g><g transform="translate(301 480)"><path d="M-6 -6L6 6M6 -6L-6 6"/></g></g>
+              <g class="m-base" transform="translate(305 365)">
+                <g class="m-waves"><path d="M-12 -30a16 16 0 0 1 0-16M12 -30a16 16 0 0 0 0-16M-18 -26a24 24 0 0 1 0-24M18 -26a24 24 0 0 0 0-24"/></g>
+                <path class="m-mast" d="M-9 20L0 -32L9 20M-6 4h12M-4 -10h8M-9 20h18"/><circle class="m-tip" cy="-36" r="4"/>
+                <rect class="m-hut" x="-30" y="8" width="18" height="13" rx="2"/>
+                <text class="m-base-l" x="13" y="16">base</text>
+              </g>
+              <g class="m-links"><path d="M205 487L122 410"/><path d="M205 487L283 512"/></g>
+              <g class="m-pkts"><circle class="pk a" r="4.5" cx="122" cy="410"/><circle class="pk b" r="4.5" cx="283" cy="512"/></g>
+              <g class="m-opts" aria-hidden="true">
+                <g data-opt="1" transform="translate(370 316)"><circle r="15"/><text y="5.5">1</text></g>
+                <g data-opt="2" transform="translate(452 600)"><circle r="15"/><text y="5.5">2</text></g>
+                <g data-opt="3" transform="translate(370 452)"><circle r="15"/><text y="5.5">3</text></g>
+              </g>
+              <g class="m-v13" transform="translate(107 585)"><circle class="ring" r="22"/><use href="#dc-person"/></g>
+              <g class="m-v14" transform="translate(240 528)"><use href="#dc-person"/></g>
+              <g class="m-call" transform="translate(415 604)"><circle class="rp r1" r="24"/><circle class="rp r2" r="24"/></g>
+              <g class="m-v15" transform="translate(415 604)"><circle class="ring" r="24"/><use href="#dc-person"/></g>
+              <g class="m-drones">
+                <g class="m-dr" data-d="1" style="transform: translate(122px, 410px)"><use href="#dc-drone"/><g class="m-n" transform="translate(26 -22)"><circle r="11"/><text y="4.5">1</text></g><use class="m-wait" href="#dc-clock" x="-24" y="20"/></g>
+                <g class="m-dr" data-d="2" style="transform: translate(143px, 208px)"><use href="#dc-drone"/><g class="m-n" transform="translate(26 -22)"><circle r="11"/><text y="4.5">2</text></g><use class="m-wait" href="#dc-clock" x="-24" y="20"/></g>
+                <g class="m-dr" data-d="4" style="transform: translate(405px, 550px)"><use href="#dc-drone"/><g class="m-n" transform="translate(26 -22)"><circle r="11"/><text y="4.5">4</text></g><use class="m-wait" href="#dc-clock" x="-24" y="20"/></g>
+                <g class="m-dr" data-d="5" style="transform: translate(283px, 512px)"><use href="#dc-drone"/><g class="m-n" transform="translate(26 -22)"><circle r="11"/><text y="4.5">5</text></g><use class="m-wait" href="#dc-clock" x="-24" y="20"/></g>
+                <g class="m-dr" data-d="6" style="transform: translate(389px, 225px)"><use href="#dc-drone"/><g class="m-n" transform="translate(26 -22)"><circle r="11"/><text y="4.5">6</text></g><use class="m-wait" href="#dc-clock" x="-24" y="20"/></g>
+                <g class="m-dr" data-d="7" style="transform: translate(457px, 409px)"><use href="#dc-drone"/><g class="m-n" transform="translate(26 -22)"><circle r="11"/><text y="4.5">7</text></g><use class="m-wait" href="#dc-clock" x="-24" y="20"/></g>
+                <g class="m-dr" data-d="8" style="transform: translate(297px, 608px)"><use href="#dc-drone"/><g class="m-n" transform="translate(26 -22)"><circle r="11"/><text y="4.5">8</text></g><use class="m-wait" href="#dc-clock" x="-24" y="20"/></g>
+                <g class="m-dr me" data-d="3" style="transform: translate(205px, 487px)"><circle class="m-me" r="29"/><circle class="m-scan" r="29"/><use href="#dc-drone"/><g class="m-n" transform="translate(26 -22)"><circle r="11"/><text y="4.5">3</text></g><use class="m-wait" href="#dc-clock" x="-24" y="20"/></g>
+              </g>
+            </svg>
+          </div>
+          <ul class="dc-legend" id="dc-legend">
+            <li><i class="lg-me"></i>drone 3, whose record is shown</li>
+            <li><i class="lg-range"></i>its radio range: drones 1 and 5</li>
+            <li><i class="lg-area"></i>areas already searched</li>
+            <li><i class="lg-vic"></i>a victim drone 3 has seen itself</li>
+            <li><i class="lg-trap"></i>a trapped victim: drone 4 calls a second drone</li>
+            <li><i class="lg-old"></i>a sighting by another drone, 11 time steps old</li>
+          </ul>
+          <div class="dc-signals" id="dc-signals">
+            <p class="dc-k">Where a coordinator is available</p>
+            <p class="dc-sig-sub">The team starts under it, and follows it only while it serves the drones promptly. Any one of these signals:</p>
+            <ol>
+              <li data-sig="idle"><i></i><span>9 or more idle drones await orders</span><b class="sig-n" aria-hidden="true"></b></li>
+              <li data-sig="orders"><i></i><span>half of the orders in a reply cannot be used</span><b class="sig-n" aria-hidden="true"></b></li>
+              <li data-sig="silent"><i></i><span>no word from the base for 6 time steps</span><b class="sig-n" aria-hidden="true"></b></li>
+            </ol>
+            <p class="dc-then"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v11M3.5 8.5L8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>the drones decide for themselves</span></p>
+          </div>
+        </div>
+
+        <!-- the steps of the time step, and what the drone's own model reads (Fig. 2c) -->
+        <div class="dc-col dc-mid">
+          <p class="dc-k dc-k-steps"><span>One time step</span><span class="dc-count" id="dc-count" aria-hidden="true"></span></p>
+          <ol class="dc-steps" id="dc-steps">
+            <li><button type="button" class="dc-step"><b>1</b><span><strong>It observes</strong><em>Drone 3 notes the areas it has searched and the victims it sees.</em></span></button></li>
+            <li><button type="button" class="dc-step"><b>2</b><span><strong>Records merge in radio range</strong><em>Drones 1 and 5 are within range. Their records merge with drone 3’s, and the newer report is kept.</em></span></button></li>
+            <li><button type="button" class="dc-step"><b>3</b><span><strong>Its record offers options</strong><em>Mechanisms from nature shape the options: finished work, fresh reports, old reports that fade, calls for help.</em></span></button></li>
+            <li><button type="button" class="dc-step"><b>4</b><span><strong>Its own language model picks one</strong><em>The drone’s own model reads the options and replies with one number.</em></span></button></li>
+            <li><button type="button" class="dc-step"><b>5</b><span><strong>It acts</strong><em>Drone 3 replies “2” and joins drone 4 at the trapped victim in area 15.</em></span></button></li>
+          </ol>
+          <div class="dc-prompt" id="dc-prompt">
+            <p class="dc-k">What drone 3’s model reads <span>(schematic)</span></p>
+            <pre class="dc-code"><span data-l="0">Your options:</span>
+<span data-l="1">1  search area 7</span>
+<span data-l="2">2  help at the victim, area 15</span>
+<span data-l="3">3  search area 11</span>
+<span data-l="4">Reply with one number.</span></pre>
+            <p class="dc-reply" data-l="5"><span class="dc-chipicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 10.5h5M9.5 13.5h3M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/></svg></span><span>drone 3’s language model <b>replies “2” and joins drone 4</b></span><i class="dc-dots" aria-hidden="true"><i></i><i></i><i></i></i></p>
+          </div>
+        </div>
+
+        <!-- the record drone 3 carries (Fig. 2b), and the mechanisms of nature behind it -->
+        <div class="dc-col dc-right">
+          <div class="dc-record" id="dc-record">
+            <p class="dc-rec-h">Record of drone 3</p>
+            <div class="dc-rec-sec">
+              <p class="dc-rec-k">Areas searched</p>
+              <div class="dc-grid" data-r="areas" aria-label="Areas 1, 2, 3, 5, 6 and 10 searched">
+                <i data-g="1" class="ck"></i><i data-g="2" class="ck"></i><i data-g="3" class="ck"></i><i data-g="4"></i>
+                <i data-g="5" class="ck"></i><i data-g="6" class="ck"></i><i data-g="7"></i><i data-g="8"></i>
+                <i data-g="9"></i><i data-g="10" class="ck own"></i><i data-g="11"></i><i data-g="12"></i>
+                <i data-g="13"></i><i data-g="14"></i><i data-g="15"></i><i data-g="16"></i>
+              </div>
+            </div>
+            <div class="dc-rec-sec">
+              <p class="dc-rec-k">Victims seen: by how many drones, and when</p>
+              <ul class="dc-rows">
+                <li data-r="v14"><i class="vi"></i>area 14 · 2 drones · 1 time step ago</li>
+                <li data-r="v15"><i class="vi"></i>area 15 · 1 drone · 6 time steps ago</li>
+                <li data-r="v13" class="old"><i class="vi"></i><s>area 13 · 1 drone · 11 time steps ago</s><em>no longer offered</em></li>
+              </ul>
+            </div>
+            <div class="dc-rec-sec">
+              <p class="dc-rec-k">What each drone is doing</p>
+              <ul class="dc-rows">
+                <li data-r="d1"><i class="dr"></i>drone 1 · searching area 9</li>
+                <li data-r="d4"><i class="dr"></i>drone 4 · at a trapped victim, alone</li>
+              </ul>
+            </div>
+            <p class="dc-rec-wait">Drone 3 follows the coordinator’s orders.</p>
+          </div>
+          <p class="dc-k">Mechanisms behind the record</p>
+          <ul class="dc-mechs" id="dc-mechs">
+            <li data-m="map"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><g fill="currentColor"><ellipse cx="6.2" cy="12" rx="3.4" ry="2.5"/><ellipse cx="11.4" cy="12" rx="2.1" ry="1.6"/><circle cx="16.2" cy="12" r="2.3"/></g><path d="M10 11L8 6.8M11.5 10.6V6M13 11l2-4.2M10 13l-2 4.2M11.5 13.4V18M13 13l2 4.2M17.8 10.4l2.6-2.6M17.8 13.6l2.6 2.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span><b>Map of finished work</b><small>ants and termites</small></span></li>
+            <li data-m="first"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><ellipse cx="9" cy="7.6" rx="2.6" ry="3.8" transform="rotate(-28 9 7.6)" fill="none" stroke="currentColor" stroke-width="1.3"/><ellipse cx="14.6" cy="7.6" rx="2.6" ry="3.8" transform="rotate(28 14.6 7.6)" fill="none" stroke="currentColor" stroke-width="1.3"/><ellipse cx="12" cy="14.6" rx="6.4" ry="4.2" fill="currentColor"/><path d="M9.6 10.8v7.6M12.6 10.4v8.4" stroke="var(--mi-bg, #fff)" stroke-width="1.5"/></svg></span><span><b>First-hand reports</b><small>honeybee scouts</small></span></li>
+            <li data-m="fade"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="3.5" cy="17" r="1.6" opacity="0.2"/><circle cx="7.5" cy="15" r="1.6" opacity="0.4"/><circle cx="11.5" cy="13.4" r="1.7" opacity="0.65"/><ellipse cx="15.6" cy="11.4" rx="2.2" ry="1.7"/><circle cx="19.2" cy="9.6" r="1.8"/></svg></span><span><b>Old reports fade</b><small>ant trails</small></span></li>
+            <li data-m="call"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><ellipse cx="12" cy="15.6" rx="4.6" ry="3.8"/><ellipse cx="5.6" cy="10.6" rx="1.9" ry="2.4"/><ellipse cx="9.4" cy="6.6" rx="1.9" ry="2.5"/><ellipse cx="14.6" cy="6.6" rx="1.9" ry="2.5"/><ellipse cx="18.4" cy="10.6" rx="1.9" ry="2.4"/></svg></span><span><b>Calls to partners</b><small>wolves, large prey</small></span></li>
+            <li data-m="news"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5q2.2-2 4.4 0q2.2-2 4.4 0"/><path d="M12.5 6q2.2-2 4.4 0q2.2-2 4.4 0"/><path d="M8 17q2.2-2 4.4 0q2.2-2 4.4 0"/></svg></span><span><b>News via neighbours</b><small>starlings track six or seven neighbours</small></span></li>
+            <li data-m="drop"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.4 2.2"/></svg></span><span><b>Drop a slow coordinator</b><small>honeybee foragers</small></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dc-bar" id="dc-bar" hidden>
+        <button type="button" class="dc-play" id="dc-play" aria-label="Pause"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M6 4.5h3v11H6zM11 4.5h3v11h-3z" fill="currentColor"/></svg><span>Pause</span></button>
+        <button type="button" class="ctl" id="dc-prev" aria-label="Previous step"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dc-track" id="dc-track" role="group" aria-label="Steps"></div>
+        <button type="button" class="ctl" id="dc-next" aria-label="Next step"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <fieldset class="pick speed-pick" id="dc-speed"><legend class="vh">Speed</legend>
+          <label><input type="radio" name="dc-speed" value="0.5"><span>0.5×</span></label>
+          <label><input type="radio" name="dc-speed" value="1" checked><span>1×</span></label>
+          <label><input type="radio" name="dc-speed" value="2"><span>2×</span></label>
+        </fieldset>
+      </div>
+      <p class="dc-live" id="dc-live" aria-live="polite"></p>
+      <p class="dc-note">A schematic of the paper’s Fig. 2a–c: the district, the record, the options and the reply are those of the figure; it does not replay a recorded episode.</p>
+    </article>
+
+    <div class="mechs reveal" data-stagger>
       <article class="mech">
         <button type="button" class="clip" data-traces="traces/ants.json" data-what="the recording of ants on three paths" aria-label="Play the recording of ants on three paths"><img loading="lazy" src="media/home/ants.jpg" alt="Recorded episode: ants on three paths between nest and food" width="960" height="600"><span class="clip-play" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M7 5v10l8-5z" fill="currentColor"/></svg></span></button>
         <h4>Stigmergy, from ants</h4>
@@ -392,18 +531,18 @@
     </div>
 
     <h3 class="rowhead reveal"><span>Tested in simulation</span></h3>
-    <div class="tested reveal">
+    <div class="tested reveal" data-stagger>
       <a class="t-tile" href="viewer.html?env=rescue" style="--c:#c8503f"><span class="t-img"><img loading="lazy" src="media/home/rescue-128.jpg" alt="Recorded RescueEnv episode: two maps of a wildfire with drones and victims" width="960" height="600"></span><b>RescueEnv</b><span>A spreading wildfire, 8 to 1,024 drones.</span></a>
       <a class="t-tile" href="viewer.html?env=pandemic" style="--c:#6b4fa3"><span class="t-img"><img loading="lazy" src="media/home/pandemic.jpg" alt="Recorded PandemicEnv episode: counties with infections, testing teams and alerts" width="960" height="600"></span><b>PandemicEnv</b><span>A new variant, 16 to 1,024 US counties.</span></a>
       <a class="t-tile" href="viewer.html?env=nature" style="--c:#2f8f5b"><span class="t-img"><img loading="lazy" src="media/home/bees-liars.jpg" alt="Recorded NatureEnv episode: honeybee scouts and cavities" width="960" height="600"></span><b>NatureEnv</b><span>Nest choice, foraging, competition, migration: 24 missions.</span></a>
     </div>
 
     <h3 class="rowhead reveal"><span>If you build LLM multi-agent systems</span></h3>
-    <div class="builders reveal">
-      <article class="b-tile"><p class="when">When teams grow</p><p class="num">−10.0 points</p><p>per doubling: smaller models' coordinators against response-threshold drones</p><p class="refs"><button type="button" class="figref" data-full="media/paper/fig3.png" data-alt="Fig. 3 of the manuscript: smaller models’ central coordinators fell behind as teams grew">Fig. 3e,f</button></p></article>
-      <article class="b-tile"><p class="when">When links fail</p><p class="num">+24.1 points</p><p>for NatureSwarm with network-wide sharing, over the central coordinator under radio loss</p><p class="refs"><button type="button" class="figref" data-full="media/paper/fig6.png" data-alt="Fig. 6 of the manuscript: NatureSwarm held up under disruptions and when calls took time">Fig. 6a</button></p></article>
-      <article class="b-tile"><p class="when">When calls take time</p><p class="num">over a third</p><p>of drones' time spent waiting for a coordinator's orders, over slow, lossy links</p><p class="refs"><button type="button" class="figref" data-full="media/paper/fig6.png" data-alt="Fig. 6 of the manuscript: NatureSwarm held up under disruptions and when calls took time">Fig. 6c</button></p></article>
-      <article class="b-tile"><p class="when">When cost matters</p><p class="num">US$1.94 <i>against</i> US$7.04</p><p>an episode with 1,024 drones, smaller model against frontier</p><p class="refs"><button type="button" class="figref" data-full="media/paper/fig2.png" data-alt="Fig. 2 of the manuscript: how NatureSwarm works, and how it did in RescueEnv and PandemicEnv">Fig. 2f</button></p></article>
+    <div class="builders reveal" data-stagger>
+      <article class="b-tile"><span class="b-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="5" cy="17" r="2.2"/><circle cx="12" cy="17" r="2.2"/><circle cx="19" cy="17" r="2.2"/><circle cx="8.5" cy="10" r="2.2"/><circle cx="15.5" cy="10" r="2.2"/><circle cx="12" cy="3.6" r="2.2"/><path d="M12 5.8L9.4 8M12 5.8L14.6 8"/></svg></span><p class="when">When teams grow</p><p class="num">−10.0 points</p><p>per doubling: smaller models' coordinators against response-threshold drones</p><p class="refs"><button type="button" class="figref" data-full="media/paper/fig3.png" data-alt="Fig. 3 of the manuscript: smaller models’ central coordinators fell behind as teams grew">Fig. 3e,f</button></p></article>
+      <article class="b-tile"><span class="b-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 7.5l1.6-1.6a4 4 0 0 1 5.6 5.6L15.6 13M8.4 11L6.8 12.6a4 4 0 0 0 5.6 5.6L14 16.6"/><path d="M4 4l3 3M20 20l-3-3M14.5 4v2.5M4 14.5h2.5"/></svg></span><p class="when">When links fail</p><p class="num">+24.1 points</p><p>for NatureSwarm with network-wide sharing, over the central coordinator under radio loss</p><p class="refs"><button type="button" class="figref" data-full="media/paper/fig6.png" data-alt="Fig. 6 of the manuscript: NatureSwarm held up under disruptions and when calls took time">Fig. 6a</button></p></article>
+      <article class="b-tile"><span class="b-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 8.5V13l3 2M9.5 2.5h5"/></svg></span><p class="when">When calls take time</p><p class="num">over a third</p><p>of drones' time spent waiting for a coordinator's orders, over slow, lossy links</p><p class="refs"><button type="button" class="figref" data-full="media/paper/fig6.png" data-alt="Fig. 6 of the manuscript: NatureSwarm held up under disruptions and when calls took time">Fig. 6c</button></p></article>
+      <article class="b-tile"><span class="b-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg></span><p class="when">When cost matters</p><p class="num">US$1.94 <i>against</i> US$7.04</p><p>an episode with 1,024 drones, smaller model against frontier</p><p class="refs"><button type="button" class="figref" data-full="media/paper/fig2.png" data-alt="Fig. 2 of the manuscript: how NatureSwarm works, and how it did in RescueEnv and PandemicEnv">Fig. 2f</button></p></article>
     </div>
     <p class="counter reveal"><b>Where the central coordinator stays ahead:</b> small teams with reliable links, and a frontier model's coordinator while the world waits. <button type="button" class="figref" data-full="media/paper/fig3.png" data-alt="Fig. 3 of the manuscript: smaller models’ central coordinators fell behind as teams grew">Fig. 3a,f</button></p>
     <p class="outlook reveal"><b>Outlook, not a result</b><span>science and coding systems of thousands of agents</span><span>robot swarms</span><span>managers and collectives combined</span></p>
@@ -476,7 +615,7 @@
 </section>
 
 <!-- ============================================================ evolution: the stored runs, replayed -->
-<section id="evolution" class="band">
+<section id="evolution" class="band" data-bubbles="light">
   <div class="wrap">
     <div class="head reveal">
       <p class="label">Evolution</p>
@@ -523,7 +662,7 @@
       <h2>Every recording, step by step</h2>
       <p class="sub">The recorded episodes of all three test beds.</p>
     </div>
-    <div class="ep-grid reveal" id="ep-grid">
+    <div class="ep-grid reveal" id="ep-grid" data-stagger>
       <a class="ep" href="viewer.html?ep=rescue-128" style="--c:#c8503f"><span class="ep-img"><img loading="lazy" src="media/home/rescue-128.jpg" alt="" width="960" height="600"></span><span class="ep-env">RescueEnv</span><b>128 drones</b></a>
       <a class="ep" href="viewer.html?ep=rescue-512-realtime" style="--c:#c8503f"><span class="ep-img"><img loading="lazy" src="media/home/rescue-512-realtime.jpg" alt="" width="960" height="600"></span><span class="ep-env">RescueEnv</span><b>512 drones in real time</b></a>
       <a class="ep" href="viewer.html?env=pandemic" style="--c:#6b4fa3"><span class="ep-img"><img loading="lazy" src="media/home/pandemic.jpg" alt="" width="960" height="600"></span><span class="ep-env">PandemicEnv</span><b>Outbreak testing around Dallas</b></a>
@@ -675,6 +814,8 @@ natureswarm experiment rescue-scaling --smoke</code></pre>
 <script src="data/results.js"></script>
 <script src="js/site.js"></script>
 <script src="js/hero-life.js"></script>
+<script src="js/bubbles.js"></script>
+<script src="js/decide.js"></script>
 <script src="js/lab.js"></script>
 <script src="js/charts.js"></script>
 <script src="data/evolution.js"></script>

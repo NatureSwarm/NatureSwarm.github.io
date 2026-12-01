@@ -68,30 +68,94 @@
     return v ? 'on' : 'off';
   }
 
+  // A population plays like a short film the first time it comes into view: the generations appear one after another;
+  // the kept half of each generation slides over to the next along a solid line, the discarded half fades, each mutant
+  // appears from its parent with a short burst, and the share of designs with a coordinator is shown as it changes.
+  // A counter and a caption follow the generations; every number in them is read from the stored run.
   function Population(root) {
     var stage = root.querySelector('.evo-stage'), detail = root.querySelector('.evo-detail'), summary = root.querySelector('.evo-summary');
     var segHost = root.querySelector('.evo-settings'), chipHost = root.querySelector('.evo-lines'), playBtn = root.querySelector('.evo-play');
+    var scroller = root.querySelector('.evo-scroll');
     var settings = [];
     D.lines.forEach(function (L) { if (settings.indexOf(L.regime) < 0) settings.push(L.regime); });
-    var state = { regime: 'R1', id: null, pinned: null, upto: 4, timer: null };
-    var W = 1060, COLW = 208, CW = 180, RH = 36, TOP = 46, CH = 28;
+    var cinema = !reduce && 'IntersectionObserver' in window;
+    var state = { regime: 'R1', id: null, pinned: null, upto: cinema ? -1 : 4, timer: null };
+    var W = 1240, COLW = 246, CW = 212, RH = 36, TOP = 46, CH = 28;
+    var GEN0 = 1900, GEN = 2700;          // milliseconds a generation takes to appear (the first, the others)
 
     function lines() { return D.lines.filter(function (L) { return L.regime === state.regime; }); }
     function line() { return D.lines.filter(function (L) { return L.id === state.id; })[0]; }
     function x0(g) { return 10 + g * COLW; }
     function y0(r) { return TOP + r * RH; }
+    function last() { return line().generations.length - 1; }
+    function withCoordinator(p) { return p.family === 'coordinator' || p.family === 'two-level'; }
+    function source(p) { return p.origin.kind === 'kept' ? p.origin.from_rank : p.origin.parent_rank; }
+    // the ranks of generation g that no organization of generation g + 1 keeps
+    function dropped(L, g) {
+      if (g >= L.generations.length - 1) return {};
+      var kept = {}, out = {};
+      L.generations[g + 1].pop.forEach(function (p) { if (p.origin.kind === 'kept' && p.origin.from_rank != null) kept[p.origin.from_rank] = 1; });
+      L.generations[g].pop.forEach(function (p) { if (!kept[p.rank]) out[p.rank] = 1; });
+      return out;
+    }
+
+    // ------------------------------------------------------------ the bar above the population: counter, caption, share
+    var cine = el('div', { class: 'evo-cine' });
+    var counter = el('div', { class: 'evo-counter' });
+    var prevBtn = el('button', { type: 'button', class: 'evo-step', 'aria-label': 'Previous generation' });
+    prevBtn.innerHTML = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var nextBtn = el('button', { type: 'button', class: 'evo-step', 'aria-label': 'Next generation' });
+    nextBtn.innerHTML = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var genNum = el('b', { class: 'evo-g' }), genOf = el('span', { class: 'evo-of' });
+    var genBox = el('span', { class: 'evo-gbox' });
+    genBox.appendChild(el('span', { class: 'evo-gk' }, 'Generation')); genBox.appendChild(genNum); genBox.appendChild(genOf);
+    counter.appendChild(prevBtn); counter.appendChild(genBox); counter.appendChild(nextBtn);
+    var caption = el('p', { class: 'evo-caption', 'aria-live': 'polite' });
+    var share = el('div', { class: 'evo-share', 'aria-hidden': 'true' });
+    var shareVal = el('b'), shareBar = el('i'), shareFill = el('em');
+    share.appendChild(el('span', null, 'Designs with a coordinator')); share.appendChild(shareVal); shareBar.appendChild(shareFill); share.appendChild(shareBar);
+    cine.appendChild(counter); cine.appendChild(caption); cine.appendChild(share);
+    scroller.parentNode.insertBefore(cine, scroller);
+
+    function captionFor(L, g) {
+      var G = L.generations, pop = G[g].pop, best = pop[0], co = L.share.coordinator[g];
+      var lead = (g === G.length - 1 ? 'Winner: ' : 'Best: ') + house(best.label) + ', ' + pct(best.fitness) + ' of victims rescued.';
+      if (g === 0) {
+        var nCo = pop.filter(withCoordinator).length;
+        return 'The starting population: ' + nCo + ' designs with a coordinator and ' + (pop.length - nCo) + ' whose drones decide for themselves. ' + lead;
+      }
+      var kept = pop.filter(function (p) { return p.origin.kind === 'kept'; }).length, before = L.share.coordinator[g - 1];
+      return kept + ' kept, ' + (pop.length - kept) + ' mutants. Designs with a coordinator: ' + pct(co) +
+        (co < before ? ', down from ' + pct(before) : co > before ? ', up from ' + pct(before) : ', as before') + '. ' + lead;
+    }
+    function syncBar() {
+      var L = line(), g = Math.max(0, state.upto), n = last();
+      genNum.textContent = state.upto < 0 ? '0' : String(g);
+      genOf.textContent = 'of ' + n;
+      caption.textContent = state.upto < 0 ? '' : captionFor(L, g);
+      var co = state.upto < 0 ? L.share.coordinator[0] : L.share.coordinator[g];
+      shareVal.textContent = pct(co); shareFill.style.width = (100 * co).toFixed(1) + '%';
+      prevBtn.disabled = state.upto <= 0; nextBtn.disabled = state.upto >= n;
+      playBtn.textContent = state.timer ? 'Pause' : (state.upto >= 0 && state.upto < n ? 'Continue' : 'Replay');
+    }
 
     function controls() {
       seg(segHost, settings.map(function (r) { return { key: r, name: D.lines.filter(function (L) { return L.regime === r; })[0].setting }; }),
-          state.regime, function (r) { stop(); state.regime = r; state.id = lines()[0].id; state.pinned = null; state.upto = 4; controls(); draw(); }, 'Setting');
+          state.regime, function (r) { state.regime = r; state.id = lines()[0].id; restart(); }, 'Setting');
       chipHost.innerHTML = '';
       var count = {};
       lines().forEach(function (L) {
         count[L.model] = (count[L.model] || 0) + 1;
         var b = el('button', { type: 'button', 'aria-pressed': String(L.id === state.id) }, L.model + ' · population ' + count[L.model]);
-        b.addEventListener('click', function () { stop(); state.id = L.id; state.pinned = null; state.upto = 4; controls(); draw(); });
+        b.addEventListener('click', function () { state.id = L.id; restart(); });
         chipHost.appendChild(b);
       });
+    }
+    // another population: it plays from the start (or, with reduced motion, shows its last generation)
+    function restart() {
+      stop(); state.pinned = null; controls();
+      if (cinema && seen) play(0);
+      else { state.upto = cinema ? -1 : last(); draw(); }
     }
 
     function lineage(L, g, r) {       // every (generation, rank) on the line of descent through this genome
@@ -115,7 +179,7 @@
     }
 
     function describe(L, g, r) {
-      var p = L.generations[g].pop[r], t = chipText(p), o = p.origin;
+      var p = L.generations[g].pop[r], o = p.origin;
       detail.innerHTML = '';
       var head = el('div', { class: 'evo-d-head' });
       head.appendChild(el('span', { class: 'evo-sw', style: 'background:' + COLOR[colourKey(p)] }));
@@ -144,68 +208,99 @@
       detail.appendChild(list);
     }
 
-    function draw() {
-      var L = line(), G = L.generations;
+    // draw the population up to state.upto; `fresh` is the generation that has just appeared (animated), if any
+    function draw(fresh) {
+      var L = line(), G = L.generations, anim = fresh != null && cinema;
       stage.innerHTML = '';
       var H = TOP + 10 * RH + 8;
       var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Ten organizations in each of five generations, ranked by victims rescued, with lines from each to its copy or mutated copy in the next generation' });
       var hl = state.pinned ? lineage(L, state.pinned[0], state.pinned[1]) : null;
-      var gl = sv('g', { class: 'evo-links' }), gc = sv('g');
+      var gl = sv('g', { class: 'evo-links' }), gc = sv('g'), gb = sv('g', { class: 'evo-bursts' });
       G.forEach(function (gen, g) {
-        if (g > state.upto) return;
-        gc.appendChild(sv('text', { x: x0(g), y: 20, class: 'evo-gen' }, 'Generation ' + g));
+        var now = anim && g === fresh;
+        if (g > state.upto) {           // a generation still to come: empty places
+          gc.appendChild(sv('text', { x: x0(g), y: 20, class: 'evo-gen evo-gen-ghost' }, 'Generation ' + g));
+          gen.pop.forEach(function (p) { gc.appendChild(sv('rect', { x: x0(g) + 0.5, y: y0(p.rank) + 0.5, width: CW - 1, height: CH - 1, rx: 8, class: 'evo-ghost' })); });
+          return;
+        }
+        var out = hl || g >= state.upto ? {} : dropped(L, g), dimNow = anim && g === fresh - 1;
+        gc.appendChild(sv('text', { x: x0(g), y: 20, class: 'evo-gen' + (now ? ' evo-now' : '') }, 'Generation ' + g));
         if (g === 0) gc.appendChild(sv('text', { x: x0(g) + CW, y: 20, class: 'evo-gen-r', 'text-anchor': 'end' }, 'victims rescued'));
+        var mutantIndex = 0;
         gen.pop.forEach(function (p) {
-          var x = x0(g), y = y0(p.rank), on = !hl || hl[g + ':' + p.rank];
-          if (g > 0 && p.origin.kind !== 'start') {
-            var src = p.origin.kind === 'kept' ? p.origin.from_rank : p.origin.parent_rank;
-            if (src != null) {
-              var xa = x0(g - 1) + CW, ya = y0(src) + CH / 2, xb = x, yb = y + CH / 2, mx = (xa + xb) / 2;
-              var lit = hl && hl[g + ':' + p.rank] && hl[(g - 1) + ':' + src];
-              gl.appendChild(sv('path', { d: 'M' + xa + ' ' + ya + ' C' + mx + ' ' + ya + ' ' + mx + ' ' + yb + ' ' + xb + ' ' + yb, fill: 'none',
-                stroke: p.origin.kind === 'kept' ? '#7f918d' : '#c8503f', 'stroke-width': lit ? 2.4 : 1.3,
-                'stroke-dasharray': p.origin.kind === 'kept' ? '' : '4 3', opacity: hl ? (lit ? 1 : 0.1) : 0.7 }));
+          var x = x0(g), y = y0(p.rank), on = !hl || hl[g + ':' + p.rank], src = g > 0 && p.origin.kind !== 'start' ? source(p) : null;
+          var kept = p.origin.kind === 'kept', delay = 0;
+          if (now && g > 0 && !kept) delay = 900 + 150 * (mutantIndex++);
+          if (src != null) {
+            var xa = x0(g - 1) + CW, ya = y0(src) + CH / 2, xb = x, yb = y + CH / 2, mx = (xa + xb) / 2;
+            var lit = hl && hl[g + ':' + p.rank] && hl[(g - 1) + ':' + src];
+            var path = sv('path', { d: 'M' + xa + ' ' + ya + ' C' + mx + ' ' + ya + ' ' + mx + ' ' + yb + ' ' + xb + ' ' + yb, fill: 'none',
+              stroke: kept ? '#7f918d' : '#c8503f', 'stroke-width': lit ? 2.4 : 1.3,
+              'stroke-dasharray': kept ? '' : '4 3', opacity: hl ? (lit ? 1 : 0.1) : 0.7 });
+            if (now && kept) { path.setAttribute('pathLength', '1'); path.setAttribute('class', 'evo-draw'); path.style.animationDelay = '120ms'; }
+            if (now && !kept) { path.setAttribute('class', 'evo-fade'); path.style.animationDelay = (delay + 60) + 'ms'; }
+            gl.appendChild(path);
+            if (now && !kept) {          // a short burst at the parent, then at the place of the mutant
+              gb.appendChild(sv('circle', { cx: xa, cy: ya, r: 9, class: 'evo-burst', stroke: COLOR[colourKey(p)], style: 'animation-delay:' + delay + 'ms' }));
+              gb.appendChild(sv('circle', { cx: xb + 12, cy: yb, r: 9, class: 'evo-burst', stroke: COLOR[colourKey(p)], style: 'animation-delay:' + (delay + 240) + 'ms' }));
             }
           }
           var t = chipText(p);
-          var chip = sv('g', { class: 'evo-chip', tabindex: '0', role: 'button', transform: 'translate(' + x + ' ' + y + ')', opacity: on ? 1 : 0.28,
+          var cls = 'evo-chip' + (out[p.rank] ? ' evo-out' + (dimNow ? ' evo-now' : '') : '');
+          var start = now && kept && src != null ? [x0(g - 1), y0(src)] : [x, y];
+          var chip = sv('g', { class: cls, tabindex: '0', role: 'button', style: 'transform: translate(' + start[0] + 'px,' + start[1] + 'px)', opacity: on ? 1 : 0.28,
             'aria-label': p.label + ', generation ' + g + ', rank ' + (p.rank + 1) + ', rescued ' + pct(p.fitness) });
-          chip.appendChild(sv('rect', { width: CW, height: CH, rx: 8, fill: '#fff', stroke: state.pinned && state.pinned[0] === g && state.pinned[1] === p.rank ? '#15302b' : '#d5e0db',
-            'stroke-width': state.pinned && state.pinned[0] === g && state.pinned[1] === p.rank ? 2 : 1 }));
-          chip.appendChild(sv('rect', { x: 0, y: CH - 3, width: Math.max(2, CW * p.fitness), height: 3, rx: 1.5, fill: COLOR[colourKey(p)], opacity: 0.55 }));
-          chip.appendChild(sv('title', null, t[0] + ', ' + t[1]));
-          chip.appendChild(sv('rect', { x: 8, y: 8, width: 10, height: 10, rx: 3, fill: COLOR[colourKey(p)] }));
-          chip.appendChild(sv('text', { x: 25, y: 17.5, class: 'evo-name' }, t[0]));
-          chip.appendChild(sv('text', { x: CW - 8, y: 17.5, class: 'evo-fit', 'text-anchor': 'end' }, pct(p.fitness)));
-          if (g === G.length - 1 && p.rank === 0) chip.appendChild(sv('text', { x: CW - 8, y: -5, class: 'evo-win', 'text-anchor': 'end' }, 'winner'));
-          function pick() { state.pinned = (state.pinned && state.pinned[0] === g && state.pinned[1] === p.rank) ? null : [g, p.rank]; draw(); if (state.pinned) describe(L, g, p.rank); else rest(); }
+          var inner = sv('g', { class: 'evo-in' });
+          if (now && (g === 0 || !kept)) { inner.setAttribute('class', 'evo-in evo-pop'); inner.style.animationDelay = (g === 0 ? 70 * p.rank : delay + 200) + 'ms'; }
+          var pinned = state.pinned && state.pinned[0] === g && state.pinned[1] === p.rank;
+          inner.appendChild(sv('rect', { width: CW, height: CH, rx: 8, fill: '#fff', stroke: pinned ? '#15302b' : '#d5e0db', 'stroke-width': pinned ? 2 : 1 }));
+          inner.appendChild(sv('rect', { x: 0, y: CH - 3, width: Math.max(2, CW * p.fitness), height: 3, rx: 1.5, fill: COLOR[colourKey(p)], opacity: 0.55 }));
+          inner.appendChild(sv('title', null, t[0] + ', ' + t[1]));
+          inner.appendChild(sv('rect', { x: 8, y: 8, width: 10, height: 10, rx: 3, fill: COLOR[colourKey(p)] }));
+          inner.appendChild(sv('text', { x: 25, y: 17.5, class: 'evo-name' }, t[0]));
+          inner.appendChild(sv('text', { x: CW - 8, y: 17.5, class: 'evo-fit', 'text-anchor': 'end' }, pct(p.fitness)));
+          if (g === G.length - 1 && p.rank === 0) inner.appendChild(sv('text', { x: CW - 8, y: -5, class: 'evo-win' + (now ? ' evo-now' : ''), 'text-anchor': 'end' }, 'winner'));
+          chip.appendChild(inner);
+          function pick() { stop(); state.pinned = (state.pinned && state.pinned[0] === g && state.pinned[1] === p.rank) ? null : [g, p.rank]; draw(); if (state.pinned) describe(L, g, p.rank); else rest(); }
           chip.addEventListener('click', pick);
           chip.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
           chip.addEventListener('mouseenter', function () { if (!state.pinned) describe(L, g, p.rank); });
           chip.addEventListener('focus', function () { if (!state.pinned) describe(L, g, p.rank); });
           gc.appendChild(chip);
+          if (start[0] !== x || start[1] !== y) {     // a kept organization slides over to its new place
+            chip.getBoundingClientRect();
+            requestAnimationFrame(function () { requestAnimationFrame(function () { chip.classList.add('evo-slide'); chip.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }); });
+          }
         });
       });
-      svg.appendChild(gl); svg.appendChild(gc);
+      svg.appendChild(gl); svg.appendChild(gc); svg.appendChild(gb);
       stage.appendChild(svg);
-      summarize(L);
+      summarize(L, anim ? fresh : null);
       if (!state.pinned) rest();
-      playBtn.textContent = state.timer ? 'Pause' : (state.upto < G.length - 1 ? 'Continue' : 'Play the generations');
+      syncBar();
+      if (anim) follow(fresh);
+    }
+
+    // on a narrow screen the population scrolls sideways: keep the newest generation in view
+    function follow(g) {
+      if (!scroller || scroller.scrollWidth <= scroller.clientWidth + 4) return;
+      var k = stage.clientWidth / W, right = (x0(g) + CW + 16) * k;
+      scroller.scrollTo({ left: Math.max(0, right - scroller.clientWidth), behavior: 'smooth' });
     }
 
     function rest() {
       var L = line();
       detail.innerHTML = '';
-      detail.appendChild(el('p', { class: 'evo-d-how' }, 'Select a design to see its genes and its line of descent. Solid lines: kept unchanged. Dashed lines: a mutant.' +
+      detail.appendChild(el('p', { class: 'evo-d-how' }, 'Select a design to see its genes and its line of descent. Solid lines: kept unchanged. Dashed lines: a mutant. Faded: not kept for the next generation.' +
         (L.parents ? '' : ' For this population the parents of mutants are not shown.')));
     }
 
-    function summarize(L) {
+    function summarize(L, fresh) {
       summary.innerHTML = '';
-      var n = L.generations.length, last = n - 1;
+      var n = L.generations.length, end = n - 1;
       var bars = el('div', { class: 'evo-bars', role: 'img', 'aria-label': 'Share of coordinator, NatureSwarm and other designs in each generation' });
       for (var g = 0; g < n; g++) {
-        var col = el('div', { class: 'evo-bar' + (g > state.upto ? ' off' : '') });
+        var col = el('div', { class: 'evo-bar' + (g > state.upto ? ' off' : '') + (g === fresh ? ' evo-grow' : '') });
         [['coordinator', '#1f5fae'], ['natureswarm', '#b5367a'], ['other', '#b3c0bb']].forEach(function (k) {
           var s = el('span', { style: 'flex:' + L.share[k[0]][g] + ' 0 0;background:' + k[1] }); col.appendChild(s);
         });
@@ -219,12 +314,12 @@
       left.appendChild(lg);
       summary.appendChild(left);
       var txt = el('div', { class: 'evo-sum-text' });
-      txt.appendChild(el('p', null, 'Designs with a coordinator: ' + pct(L.share.coordinator[0]) + ' of the population at the start, ' + pct(L.share.coordinator[last]) + ' in generation ' + last + '. Winner: ' + L.winner.label + '.'));
+      txt.appendChild(el('p', null, 'Designs with a coordinator: ' + pct(L.share.coordinator[0]) + ' of the population at the start, ' + pct(L.share.coordinator[end]) + ' in generation ' + end + '. Winner: ' + L.winner.label + '.'));
       // held-out results that paper v84 reports (Supplementary Note 28: Gemini 2.5 Flash-Lite's winners with 8 drones, 64 drones
       // and a failing base); the stored Gemini 3.1 Flash-Lite replication is not reported in v84 and is not shown
       var h = D.heldout.filter(function (o) { return o.regime === L.regime && o.model === L.model && o.model === 'Gemini 2.5 Flash-Lite'; })[0];
       txt.appendChild(el('p', { class: 'evo-held' }, h
-        ? 'On new worlds the winners rescued ' + h.gain.toFixed(1) + ' points more than the coordinator (95% CI ' + String(h.lo.toFixed(1)).replace('-', '\u2212') + ' to ' + h.hi.toFixed(1) + ')' +
+        ? 'On new worlds the winners rescued ' + h.gain.toFixed(1) + ' points more than the coordinator (95% CI ' + String(h.lo.toFixed(1)).replace('-', '−') + ' to ' + h.hi.toFixed(1) + ')' +
           (h.lo < 0 ? ', a lead not clearly different from zero.' : '.')
         : (L.model === 'Gemini 4 Argon' ? 'Both populations run by the frontier model kept the coordinator.'
           : L.model === 'Gemini 3.1 Flash-Lite' ? 'Like every population run by a smaller model, this one ended with a decentralized winner.'
@@ -237,25 +332,40 @@
       summary.appendChild(txt);
     }
 
-    function stop() { if (state.timer) { clearInterval(state.timer); state.timer = null; } }
+    // ------------------------------------------------------------ playing the generations
+    function stop() { held = false; if (state.timer) { clearTimeout(state.timer); state.timer = null; } }
+    function schedule() {
+      state.timer = setTimeout(function () {
+        if (state.upto >= last()) { state.timer = null; syncBar(); return; }
+        state.upto += 1; draw(state.upto); schedule();
+      }, reduce ? 900 : (state.upto <= 0 ? GEN0 : GEN));
+    }
+    function play(g0) { stop(); state.pinned = null; state.upto = g0; draw(g0); schedule(); syncBar(); }
     playBtn.addEventListener('click', function () {
-      var n = line().generations.length;
-      if (state.timer) { stop(); draw(); return; }
-      state.pinned = null;
-      if (state.upto >= n - 1) state.upto = 0;
-      draw();
-      state.timer = setInterval(function () {
-        if (state.upto >= n - 1) { stop(); draw(); return; }
-        state.upto += 1; draw();
-      }, reduce ? 700 : 1500);
-      draw();
+      if (state.timer) { stop(); syncBar(); return; }
+      if (state.upto < 0 || state.upto >= last()) { play(0); return; }
+      state.pinned = null; state.upto += 1; draw(state.upto); schedule(); syncBar();
     });
+    prevBtn.addEventListener('click', function () { stop(); state.pinned = null; state.upto = Math.max(0, state.upto - 1); draw(); });
+    nextBtn.addEventListener('click', function () { stop(); state.pinned = null; state.upto = Math.min(last(), Math.max(0, state.upto + 1)); draw(reduce ? null : state.upto); });
 
     var key = el('ul', { class: 'evo-key', 'aria-label': 'Colours' });
     KEYNAME.forEach(function (k) { var li = el('li'); li.appendChild(el('span', { class: 'evo-sw', style: 'background:' + COLOR[k[0]] })); li.appendChild(document.createTextNode(k[1])); key.appendChild(li); });
     root.querySelector('.evo-keyhost').appendChild(key);
     state.id = lines()[0].id;
+    var seen = false;
     controls(); draw();
+    // the first time the population comes into view, it plays by itself (once); if it leaves the screen while it
+    // plays, it waits there and goes on when it is back in view
+    if (cinema) {
+      var held = false;
+      new IntersectionObserver(function (es) {
+        var inView = es[es.length - 1].isIntersecting;
+        if (inView && !seen) { seen = true; play(0); return; }
+        if (!inView && state.timer) { stop(); held = true; syncBar(); }
+        else if (inView && held) { held = false; if (state.upto < last()) { state.upto += 1; draw(state.upto); schedule(); syncBar(); } }
+      }, { threshold: 0.35 }).observe(scroller);
+    }
   }
 
   /* ------------------------------------------------------------------ 2. a cooperative gene under four kinds of selection */
