@@ -174,7 +174,7 @@ video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; backgro
 .term-bar.light .copy { border-color: #c5d3cd; }
 pre { margin: 0; padding: 20px 22px; overflow-x: auto; font-size: 13.5px; line-height: 1.75; color: #d9ece6; }
 .bib { border-radius: var(--radius); overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); min-width: 0; }
-.bib pre { color: var(--ink); }
+.bib pre { color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
 .avatar { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--teal); color: #fff; font-family: var(--display); font-weight: 800; }
 .team-group { margin-top: 34px; }
 .team-group:first-of-type { margin-top: 0; }
